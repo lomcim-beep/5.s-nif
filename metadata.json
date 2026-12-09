@@ -1,0 +1,6 @@
+{
+  "name": "Türkçe Masası — 5. Sınıf Öğretmen Uygulaması",
+  "description": "5. sınıf Türkçe dersi müfredatı, akıllı tahta sunumları, sınıf yönetimi araçları ve etkileşimli sınıf oyunlarını bir arada sunan masaüstü öğretmen uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
