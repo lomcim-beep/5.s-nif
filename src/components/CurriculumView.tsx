@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, Check, ChevronRight, Presentation, Eye, EyeOff } from 'lucide-react';
 import { CurriculumTheme, TURKCE_5_CURRICULUM } from '../data/curriculum';
+import heroDeskImg from '../assets/images/hero_turkce_desk_1796797700759.jpg';
 
 interface CurriculumViewProps {
   selectedThemeId: string;
@@ -96,7 +97,7 @@ export default function CurriculumView({
         <div className="lg:col-span-5 relative min-h-[220px] bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200">
           {!heroImgFailed ? (
             <img
-              src="/src/assets/images/hero_turkce_desk_1796797700759.jpg"
+              src={heroDeskImg}
               alt="5. Sınıf Türkçe öğretmen masası, klasik kitaplar ve defterler"
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
