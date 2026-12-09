@@ -4,21 +4,3347 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Türkçe Masası — 5. Sınıf Öğretmen Uygulaması</title>
-    <meta name="description" content="5. sınıf Türkçe dersi müfredatı, akıllı tahta sunumları, sınıf yönetimi araçları ve etkileşimli sınıf oyunlarını bir arada sunan masaüstü öğretmen uygulaması." />
+    <meta
+      name="description"
+      content="5. sınıf Türkçe dersi müfredatı, akıllı tahta sunumları, sınıf yönetimi araçları ve etkileşimli sınıf oyunlarını bir arada sunan HTML tabanlı öğretmen uygulaması."
+    />
     <meta property="og:title" content="Türkçe Masası — 5. Sınıf Öğretmen Uygulaması" />
-    <meta property="og:description" content="5. sınıf Türkçe dersi müfredatı, akıllı tahta sunumları, sınıf yönetimi araçları ve etkileşimli sınıf oyunlarını bir arada sunan masaüstü öğretmen uygulaması." />
+    <meta
+      property="og:description"
+      content="5. sınıf Türkçe dersi müfredatı, akıllı tahta sunumları, sınıf yönetimi araçları ve etkileşimli sınıf oyunları."
+    />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DXHYU84s.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BI3UCQC9.css">
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --surface-subtle: #f8fafc;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --ink: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --accent: #1e40af;
+        --accent-hover: #1e3a8a;
+        --accent-soft: #eff6ff;
+        --accent-border: #bfdbfe;
+        --success: #047857;
+        --success-bg: #ecfdf5;
+        --success-border: #6ee7b7;
+        --danger: #b91c1c;
+        --danger-bg: #fef2f2;
+        --danger-border: #fca5a5;
+        --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      button, input, textarea, select {
+        font-family: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Üst Gezinme Çubuğu — 3 Bölge Sözleşmesi */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-link {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink);
+        border-bottom-color: var(--border-strong);
+      }
+
+      .nav-link.active {
+        color: var(--ink);
+        font-weight: 600;
+        border-bottom-color: var(--accent);
+      }
+
+      .mobile-nav {
+        display: none;
+        border-top: 1px solid var(--surface-muted);
+        padding: 8px 16px;
+        gap: 16px;
+        overflow-x: auto;
+      }
+
+      /* Tahta Modu Şeridi */
+      .board-bar {
+        background: var(--ink);
+        color: #ffffff;
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .board-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .board-bar-label {
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+
+      .board-nav-btn {
+        background: transparent;
+        border: none;
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .board-nav-btn.active {
+        background: #ffffff;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Düğmeler */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+
+      .btn-dark {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .btn-dark:hover:not(:disabled) {
+        background: #1e293b;
+      }
+
+      .btn-secondary {
+        background: var(--surface-muted);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--border);
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--ink-secondary);
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        background: var(--surface-muted);
+        color: var(--ink);
+      }
+
+      /* Ana İçerik */
+      .main-container {
+        flex: 1;
+        width: 100%;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 32px 24px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      /* Hero Kartı */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        overflow: hidden;
+        margin-bottom: 32px;
+      }
+
+      .hero-content {
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .hero-title {
+        font-size: clamp(1.6rem, 2.5vw, 2rem);
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+        color: var(--ink-secondary);
+        max-width: 60ch;
+      }
+
+      .hero-footer {
+        padding-top: 16px;
+        border-top: 1px solid var(--surface-muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .hero-stats {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      .stat-val {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .divider-v {
+        width: 1px;
+        height: 32px;
+        background: var(--border);
+      }
+
+      .hero-visual {
+        background: #f1f5f9;
+        border-left: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        min-height: 220px;
+      }
+
+      /* Müfredat 2 Sütunlu Düzen */
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: 4fr 8fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      .sidebar {
+        padding: 16px;
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 12px;
+        border-bottom: 1px solid var(--surface-muted);
+        margin-bottom: 8px;
+      }
+
+      .theme-btn {
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 4px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .theme-btn:hover {
+        background: var(--surface-muted);
+        color: var(--ink);
+      }
+
+      .theme-btn.active {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .theme-btn-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .theme-btn-sub {
+        font-size: 12px;
+        margin-top: 2px;
+        opacity: 0.78;
+      }
+
+      .detail-panel {
+        padding: 32px;
+      }
+
+      .detail-header {
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 24px;
+      }
+
+      .seg-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        background: var(--surface-muted);
+        padding: 4px;
+        border-radius: 8px;
+        margin-top: 16px;
+      }
+
+      .seg-tab {
+        border: none;
+        background: transparent;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .seg-tab.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      /* Kazanım Satırları */
+      .kazanim-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--surface-muted);
+      }
+
+      .kazanim-row:last-child {
+        border-bottom: none;
+      }
+
+      .check-box {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .check-box.checked {
+        background: var(--success);
+        border-color: var(--success);
+        color: #ffffff;
+      }
+
+      .textarea-box {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-subtle);
+        padding: 12px 14px;
+        font-size: 14px;
+        color: var(--ink);
+        resize: vertical;
+      }
+
+      .textarea-box:focus {
+        background: var(--surface);
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      /* Konu & Metin Kutuları */
+      .rule-box {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 14px;
+        margin: 12px 0;
+      }
+
+      .example-list {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .example-item {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--surface-muted);
+      }
+
+      .example-item:last-child {
+        border-bottom: none;
+      }
+
+      .qa-banner {
+        background: var(--ink);
+        color: #ffffff;
+        border-radius: 10px;
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      /* Oyunlar */
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .game-card {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .match-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      .choice-btn {
+        width: 100%;
+        min-height: 54px;
+        padding: 14px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .choice-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .choice-btn.selected {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .choice-btn.correct {
+        background: var(--success-bg);
+        border-color: var(--success);
+        color: var(--success);
+      }
+
+      .choice-btn.wrong {
+        background: var(--danger-bg);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .choice-btn.muted {
+        background: var(--surface-muted);
+        color: var(--ink-muted);
+        cursor: not-allowed;
+      }
+
+      .token-btn {
+        min-height: 48px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .token-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .token-btn.correct {
+        background: var(--success-bg);
+        border-color: var(--success);
+        color: var(--success);
+        font-weight: 700;
+      }
+
+      .token-btn.wrong {
+        background: var(--danger-bg);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      /* Sınıf Araçları */
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .col-5 { grid-column: span 5; }
+      .col-6 { grid-column: span 6; }
+      .col-7 { grid-column: span 7; }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .team-box {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .team-input {
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-bottom: 1px solid transparent;
+        background: transparent;
+        color: var(--ink);
+        padding-bottom: 4px;
+      }
+
+      .team-input:focus {
+        border-bottom-color: var(--accent);
+        outline: none;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        margin-top: 48px;
+      }
+
+      .site-footer-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .workspace-grid,
+        .games-grid,
+        .match-grid,
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+        .col-5, .col-6, .col-7 {
+          grid-column: span 12;
+        }
+        .hero-visual {
+          border-left: none;
+          border-top: 1px solid var(--border);
+        }
+        .nav-links {
+          display: none;
+        }
+        .mobile-nav {
+          display: flex;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
-    <div id="root"></div>
+  <body>
+    <div id="app" class="app-shell"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* =========================================================
+           1. 5. SINIF TÜRKÇE MÜFREDATI (8 TEMA)
+           ========================================================= */
+        var CURRICULUM = [
+          {
+            id: 'tema-1',
+            order: '01',
+            title: 'Birey ve Toplum',
+            period: 'Eylül – Ekim · 4 Hafta',
+            hours: 24,
+            summary:
+              'İletişim, empati ve toplum yaşamı bağlamında sözcüğün gerçek, mecaz ve terim anlamlarını kavrama; eş ve zıt anlamlı sözcüklerle kelime hazinesini geliştirme.',
+            keyConcepts: [
+              'Gerçek, Mecaz ve Terim Anlam',
+              'Eş Anlamlı (Anlamdaş) Sözcükler',
+              'Zıt (Karşıt) Anlamlı Sözcükler',
+              'Bağlamdan Anlam Çıkarma',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.3.5',
+                domain: 'Okuma',
+                text: 'Bağlamdan yararlanarak bilmediği kelime ve kelime gruplarının anlamını tahmin eder.',
+                tip: 'Metindeki yabancı sözcüğü tahtaya yazıp cümlenin öncesini ve sonrasını birlikte okutun.',
+              },
+              {
+                code: 'T.5.3.6',
+                domain: 'Okuma',
+                text: 'Kelimelerin gerçek, mecaz ve terim anlamlarını ayırt eder.',
+                tip: 'Aynı sözcüğü ("açık", "kırmak", "soğuk") hem gerçek hem mecaz cümlede kullandırın.',
+              },
+              {
+                code: 'T.5.3.7',
+                domain: 'Okuma',
+                text: 'Kelimelerin eş ve zıt anlamlılarını belirler ve cümlede kullanır.',
+                tip: 'Olumsuzluk eki (-ma/-me) alan sözcüklerin zıt anlamlı olmadığını özellikle vurgulayın.',
+              },
+              {
+                code: 'T.5.1.3',
+                domain: 'Dinleme / İzleme',
+                text: 'Dinlediklerinin/izlediklerinin konusunu ve ana fikrini belirler.',
+                tip: 'Metni iki kez okutun; ilkinde dinletin, ikincisinde anahtar sözcükleri not aldırın.',
+              },
+              {
+                code: 'T.5.4.2',
+                domain: 'Yazma',
+                text: 'Bilgilendirici ve hikâye edici metinlerde giriş, gelişme ve sonuç bölümlerine dikkat ederek yazar.',
+                tip: 'Arkadaşlık temalı kısa bir anı yazarken üç paragraflı plan kurmalarını isteyin.',
+              },
+            ],
+            slides: [
+              {
+                id: 't1-s1',
+                title: 'Sözcükte Anlam: Gerçek, Mecaz ve Terim',
+                subtitle: 'Sözcükler cümledeki yerine göre yeni anlamlar kazanır.',
+                definition:
+                  'Gerçek anlam sözcüğün akla gelen ilk temel anlamıdır. Mecaz anlam sözcüğün gerçek anlamından uzaklaşarak kazandığı yeni anlamdır. Terim anlam ise bilim, sanat veya spor alanına özgü anlamdır.',
+                rule: 'Aynı sözcüğü önce sözlükteki ilk anlamıyla, sonra benzetmeli veya duygusal bir cümlede test edin.',
+                examples: [
+                  {
+                    sentence: 'Kışın ellerimiz soğuk sudan hemen üşür.',
+                    highlight: 'soğuk',
+                    note: 'Gerçek anlam: Isısı düşük olan.',
+                  },
+                  {
+                    sentence: 'Yeni komşumuz bize oldukça soğuk davrandı.',
+                    highlight: 'soğuk',
+                    note: 'Mecaz anlam: İlgisiz, samimiyetsiz.',
+                  },
+                  {
+                    sentence: 'Öğretmenimiz tahtaya geniş bir açı çizdi.',
+                    highlight: 'açı',
+                    note: 'Terim anlam: Geometri alanına özgü kavram.',
+                  },
+                ],
+                question: '"Tatlı" sözcüğünü bir cümlede gerçek, bir cümlede mecaz anlamda kullanabilir misiniz?',
+                answer: 'Gerçek: Bu elma çok tatlıymış. · Mecaz: Teyzem çok tatlı dilli bir insandır.',
+              },
+              {
+                id: 't1-s2',
+                title: 'Eş Anlamlı ve Zıt Anlamlı Sözcükler',
+                subtitle: 'Anlatımı zenginleştiren anlam ilişkileri',
+                definition:
+                  'Yazılışları farklı ancak anlamları aynı olan sözcüklere eş anlamlı (anlamdaş); anlamca birbirinin tamamen karşıtı olan sözcüklere zıt (karşıt) anlamlı sözcükler denir.',
+                rule: 'Dikkat: Bir sözcüğün olumsuzu ("gelmek – gelmemek") zıt anlamlı değildir; zıttı "gitmek"tir.',
+                examples: [
+                  {
+                    sentence: 'Öğretmenimiz sınıfımıza yeni bir misafir davet etti.',
+                    highlight: 'misafir ↔ konuk',
+                    note: 'Eş anlamlı sözcükler cümlede birbirinin yerini tutar.',
+                  },
+                  {
+                    sentence: 'Sabahları erken uyanıp akşamları vaktinde uyurum.',
+                    highlight: 'erken ↔ geç',
+                    note: 'Zıt anlamlı sözcükler karşıt durumları ifade eder.',
+                  },
+                ],
+                question: '"Almak" sözcüğünün zıt anlamlısı "almamak" mıdır?',
+                answer: 'Hayır, "almamak" olumsuzudur. "Almak" sözcüğünün zıt anlamlısı "vermek"tir.',
+              },
+            ],
+            sampleText: {
+              title: 'Kütüphanedeki Sessiz Dostluk',
+              type: 'Hikâye Edici Metin',
+              readingTime: '3 dakika okuma',
+              paragraphs: [
+                'Okulun ilk haftasıydı. Kerem, yeni sınıfına alışmakta biraz çekiniyordu. Teneffüslerde bahçedeki kalabalığın arasına karışmak yerine kütüphanenin pencere kenarına oturmayı seçmişti.',
+                'Bir gün raftan uzanıp kalın, mavi kapaklı bir öykü kitabı aldı. Tam sayfalarını çevirecekti ki aynı kitabın diğer ucundan bir elin daha tuttuğunu fark etti. Bu, yan sınıftan Zeynep’ti.',
+                'İkisi de şaşkınlıkla gülümsedi. Zeynep, "İstersen sırayla okuyalım, ben de senin gibi resimli öyküleri çok severim," dedi. O gün Kerem, kütüphanenin sadece kitaplarla değil, sıcak bir dostlukla da dolu olduğunu anladı.',
+              ],
+              questions: [
+                {
+                  q: 'Metindeki "sıcak bir dostluk" ifadesinde "sıcak" sözcüğü hangi anlamda kullanılmıştır?',
+                  a: 'Mecaz anlamda kullanılmıştır (samimi, içten anlamında).',
+                },
+                {
+                  q: 'Kerem’in teneffüslerde kütüphaneyi seçme nedeni nedir?',
+                  a: 'Yeni sınıfına alışmakta çekinmesi ve kalabalığa karışmak istememesidir.',
+                },
+                {
+                  q: 'Metindeki "kalabalık" sözcüğünün zıt anlamlısı nedir?',
+                  a: 'Tenha (veya seyrek).',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-2',
+            order: '02',
+            title: 'Millî Kültürümüz',
+            period: 'Ekim – Kasım · 4 Hafta',
+            hours: 24,
+            summary:
+              'Geleneklerimiz, halk hikâyeleri ve kültürel mirasımız eşliğinde kök ve ek yapısını çözme; deyimler, atasözleri ve söz sanatlarını tanıma.',
+            keyConcepts: [
+              'Kök, Yapım Eki ve Çekim Eki',
+              'Atasözleri ve Deyimler',
+              'Benzetme ve Kişileştirme',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.3.10',
+                domain: 'Okuma',
+                text: 'Kökleri ve ekleri ayırt eder; yapım ve çekim eklerinin işlevlerini kavrar.',
+                tip: 'Ek geldiğinde sözcüğün anlamı değişiyorsa yapım eki, sadece çoğul/hâl bildiriyorsa çekim ekidir.',
+              },
+              {
+                code: 'T.5.3.8',
+                domain: 'Okuma',
+                text: 'Deyim ve atasözlerinin metne katkısını belirler.',
+                tip: 'Atasözlerinin öğüt ve genel kural verdiğini, deyimlerin ise anlık bir durumu süslediğini karşılaştırın.',
+              },
+              {
+                code: 'T.5.3.9',
+                domain: 'Okuma',
+                text: 'Metindeki söz sanatlarını (benzetme, kişileştirme) tespit eder.',
+                tip: '"Gibi" edatını benzetmede, insana ait özelliklerin doğaya verilmesini kişileştirmede aratın.',
+              },
+              {
+                code: 'T.5.2.3',
+                domain: 'Konuşma',
+                text: 'Hazırlıklı konuşmalar yapar; konuşmasında kültürel değerlerden örnekler verir.',
+                tip: 'Öğrencilerden aile büyüklerinden öğrendikleri bir atasözünü 1 dakikalık konuşmayla anlatmalarını isteyin.',
+              },
+            ],
+            slides: [
+              {
+                id: 't2-s1',
+                title: 'Kök ve Ekler: Yapım ve Çekim Ekleri',
+                subtitle: 'Türkçenin sondan eklemeli kelime mimarisi',
+                definition:
+                  'Bir sözcüğün parçalanamayan en küçük anlamlı parçasına kök denir. Köke gelerek yeni anlamlı sözcük türeten eklere yapım eki; sözcüğün anlamını değiştirmeyip görevini belirleyen eklere çekim eki denir.',
+                rule: 'Yapım eki yeni bir kavram oluşturur (göz → gözlük). Çekim eki sadece sayı, sahiplik veya yer bildirir (ev → evler, evde).',
+                examples: [
+                  {
+                    sentence: 'Dedem çarşıdan yeni bir gözlük aldı.',
+                    highlight: 'göz + lük',
+                    note: 'Yapım eki (-lük): Organ adından araç adı türetmiştir.',
+                  },
+                  {
+                    sentence: 'Bayramda misafirlerimiz kapıda karşılandı.',
+                    highlight: 'kapı + da',
+                    note: 'Çekim eki (-da): Anlam değişmemiş, bulunma yeri bildirmiştir.',
+                  },
+                ],
+                question: '"Kitaplık" ve "Kitaplar" sözcüklerinden hangisi yeni bir anlam kazanmıştır?',
+                answer: '"Kitaplık" (-lık yapım eki ile kitap konulan dolap olmuştur). "Kitaplar" ise çoğul çekim eki almıştır.',
+              },
+              {
+                id: 't2-s2',
+                title: 'Benzetme ve Kişileştirme Sanatları',
+                subtitle: 'Anlatımı güçlendiren edebî dokunuşlar',
+                definition:
+                  'Zayıf olan varlığın güçlü olana benzetilmesine benzetme; insan dışındaki varlıklara insana özgü özellikler verilmesine kişileştirme denir.',
+                rule: 'Benzetmede genellikle "gibi, kadar" ipucu verir. Kişileştirmede doğadaki varlıklar düşünür, konuşur veya gülümser.',
+                examples: [
+                  {
+                    sentence: 'Kar taneleri pamuk gibi sessizce yere iniyordu.',
+                    highlight: 'pamuk gibi',
+                    note: 'Benzetme sanatı.',
+                  },
+                  {
+                    sentence: 'Yaşlı çınar ağacı rüzgârla fısıldaşıyordu.',
+                    highlight: 'fısıldaşıyordu',
+                    note: 'Kişileştirme sanatı.',
+                  },
+                ],
+                question: '"Aslan gibi güçlü askerlerimiz vatanı korudu." cümlesinde hangi söz sanatı vardır?',
+                answer: 'Benzetme sanatı vardır (askerler güç yönünden aslana benzetilmiştir).',
+              },
+            ],
+            sampleText: {
+              title: 'Bakır İşlemeciliği ve Sabır',
+              type: 'Bilgilendirici Metin',
+              readingTime: '3 dakika okuma',
+              paragraphs: [
+                'Anadolu’nun eski çarşılarında yürürken kulağınıza çekiç sesleri gelirse bir bakırcı dükkânına yaklaşmışsınız demektir. Yüzlerce yıllık bu el sanatı, ustanın sabrıyla şekillenir.',
+                'Bakır ustası, ham bakırı ateşle yumuşatır ve üzerine ince motifler işler. Her vuruş, sabırla örülen bir nakış gibidir. Bu yüzden halk arasında "Emek olmadan yemek olmaz" sözü sıkça hatırlatılır.',
+                'Bugün Gaziantep, Kahramanmaraş ve Trabzon gibi şehirlerimizde yaşayan bakırcılık, geçmişimizle bugünü birbirine bağlayan canlı bir kültür köprüsüdür.',
+              ],
+              questions: [
+                {
+                  q: 'Metinde geçen "Emek olmadan yemek olmaz" sözü deyim midir atasözü müdür?',
+                  a: 'Atasözüdür; çünkü genel bir yargı ve öğüt vermektedir.',
+                },
+                {
+                  q: 'Metindeki "bakırcı" sözcüğünün kökü ve aldığı ek türü nedir?',
+                  a: 'Kökü "bakır", aldığı "-cı" eki ise meslek adı türeten yapım ekidir.',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-3',
+            order: '03',
+            title: 'Doğa ve Evren',
+            period: 'Kasım – Aralık · 4 Hafta',
+            hours: 24,
+            summary:
+              'Çevre bilinci ve doğa olayları üzerinden cümlede anlam ilişkilerini (neden-sonuç, amaç-sonuç, koşul-sonuç) ve öznel-nesnel yargıları ayırt etme.',
+            keyConcepts: [
+              'Neden-Sonuç Cümleleri',
+              'Amaç-Sonuç ve Koşul-Sonuç',
+              'Öznel ve Nesnel Yargılar',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.3.14',
+                domain: 'Okuma',
+                text: 'Metindeki neden-sonuç, amaç-sonuç ve koşul-sonuç ilişkilerini belirler.',
+                tip: 'Öğrencilere "Neden?" ve "Hangi amaçla?" sorularını ayrı ayrı sordurarak farkı somutlaştırın.',
+              },
+              {
+                code: 'T.5.3.15',
+                domain: 'Okuma',
+                text: 'Metindeki öznel ve nesnel yargıları ayırt eder.',
+                tip: '"Kanıtlanabilir mi, yoksa kişiden kişiye değişir mi?" sorusuyla sınıfça hızlı alıştırma yapın.',
+              },
+              {
+                code: 'T.5.4.6',
+                domain: 'Yazma',
+                text: 'Yazılarında sebep-sonuç ve amaç-sonuç ifadelerini uygun bağlaçlarla kullanır.',
+                tip: '"Çünkü, bu yüzden, için, amacıyla" ifadelerini cümlelerde kullandırın.',
+              },
+            ],
+            slides: [
+              {
+                id: 't3-s1',
+                title: 'Neden-Sonuç, Amaç-Sonuç ve Koşul-Sonuç',
+                subtitle: 'Cümleler arasındaki mantıksal bağlar',
+                definition:
+                  'Neden-sonuçta eylem gerçekleşmiş bir sebebe bağlıdır. Amaç-sonuçta henüz gerçekleşmemiş bir hedef vardır. Koşul-sonuçta ise sonucun gerçekleşmesi bir şarta bağlıdır.',
+                rule: '"-dığı için" genellikle neden-sonuç, "-mek için / amacıyla" ise amaç-sonuç bildirir. "-sa/-se" koşul işaretidir.',
+                examples: [
+                  {
+                    sentence: 'Şiddetli yağmur yağdığı için pikniği erteledik.',
+                    highlight: 'yağmur yağdığı için',
+                    note: 'Neden-Sonuç: Yağmur olayı gerçekleşmiştir.',
+                  },
+                  {
+                    sentence: 'Doğayı korumak amacıyla okul bahçesine fidan diktik.',
+                    highlight: 'korumak amacıyla',
+                    note: 'Amaç-Sonuç: Hedeflenen bir amaç vardır.',
+                  },
+                  {
+                    sentence: 'Suyu tasarruflu kullanırsak gelecekte susuzluk çekmeyiz.',
+                    highlight: 'kullanırsak',
+                    note: 'Koşul-Sonuç: Sonuç şarta bağlıdır.',
+                  },
+                ],
+                question: '"Sınavdan yüksek not almak için düzenli çalışıyor." cümlesi neden-sonuç mu, amaç-sonuç mudur?',
+                answer: 'Amaç-sonuçtur; çünkü yüksek not henüz alınmamış bir hedeftir.',
+              },
+              {
+                id: 't3-s2',
+                title: 'Öznel ve Nesnel Yargılar',
+                subtitle: 'Kişisel görüş mü, kanıtlanabilir bilgi mi?',
+                definition:
+                  'Doğruluğu kişiden kişiye değişmeyen, herkesçe kanıtlanabilen yargılara nesnel; kişisel beğeni ve yorum içeren yargılara öznel yargı denir.',
+                rule: 'Cümlede "güzel, harika, sıkıcı, bence, en iyi" gibi değerlendirme sözcükleri varsa yargı özneldir.',
+                examples: [
+                  {
+                    sentence: 'Türkiye’nin en yüksek dağı Ağrı Dağı’dır.',
+                    highlight: 'Kanıtlanabilir',
+                    note: 'Nesnel yargı.',
+                  },
+                  {
+                    sentence: 'İlkbahar, yılın en huzurlu ve büyüleyici mevsimidir.',
+                    highlight: 'en huzurlu',
+                    note: 'Öznel yargı.',
+                  },
+                ],
+                question: '"Yazarın son kitabı 180 sayfadan oluşuyor." cümlesi öznel midir, nesnel midir?',
+                answer: 'Nesneldir; sayfa sayısı sayılarak herkesçe doğrulanabilir.',
+              },
+            ],
+            sampleText: {
+              title: 'Göçmen Kuşların Uzun Yolculuğu',
+              type: 'Bilgilendirici Metin',
+              readingTime: '3 dakika okuma',
+              paragraphs: [
+                'Sonbahar rüzgârları serinlemeye başladığında gökyüzünde V biçiminde süzülen kuş sürüleri görürüz. Kış aylarında yiyecek bulmak zorlaştığı için leylekler ve kırlangıçlar daha sıcak bölgelere göç eder.',
+                'Kuşlar binlerce kilometrelik bu yolculukta yönlerini Güneş’in konumuna, yıldızlara ve Dünya’nın manyetik alanına göre bulurlar. V şeklinde uçmaları ise enerji tasarrufu yapmalarını sağlar.',
+                'Bilim insanları göç yollarını korumak amacıyla sulak alanların temiz tutulması gerektiğini vurgular. Doğanın dengesi korunursa bu muhteşem gökyüzü şöleni her yıl yeniden yaşanacaktır.',
+              ],
+              questions: [
+                {
+                  q: 'İlk paragrafta geçen neden-sonuç cümlesini bulunuz.',
+                  a: '"Kış aylarında yiyecek bulmak zorlaştığı için leylekler ve kırlangıçlar daha sıcak bölgelere göç eder."',
+                },
+                {
+                  q: 'Son paragraftaki amaç-sonuç ifadesi hangisidir?',
+                  a: '"...göç yollarını korumak amacıyla sulak alanların temiz tutulması..."',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-4',
+            order: '04',
+            title: 'Millî Mücadele ve Atatürk',
+            period: 'Aralık – Ocak · 4 Hafta',
+            hours: 24,
+            summary:
+              'Kurtuluş Savaşı ve Atatürk’ün yaşamından metinlerle parçada ana fikir, konu ve başlık bulma; büyük harflerin ve sayıların yazım kurallarını uygulama.',
+            keyConcepts: [
+              'Parçada Konu, Ana Fikir ve Başlık',
+              'Büyük Harflerin Yazımı',
+              'Sayıların ve "de/da" Bağlacının Yazımı',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.3.18',
+                domain: 'Okuma',
+                text: 'Okuduğu metnin konusunu, ana fikrini ve ana duygusunu belirler.',
+                tip: 'Konuyu "Metinde ne anlatılıyor?", ana fikri "Yazar bize ne mesaj veriyor?" sorularıyla ayırt ettirin.',
+              },
+              {
+                code: 'T.5.3.19',
+                domain: 'Okuma',
+                text: 'Metnin içeriğine uygun başlık belirler.',
+                tip: 'Başlığın metnin tamamını kapsaması gerektiğini örneklerle gösterin.',
+              },
+              {
+                code: 'T.5.4.14',
+                domain: 'Yazma',
+                text: 'Büyük harfleri ve sayıları yazım kurallarına uygun kullanır.',
+                tip: 'Belirli bir tarih bildiren gün ve ay adlarının ("19 Mayıs 1919") büyük yazıldığını hatırlatın.',
+              },
+            ],
+            slides: [
+              {
+                id: 't4-s1',
+                title: 'Parçada Konu, Ana Fikir ve Başlık',
+                subtitle: 'Metnin omurgasını oluşturan üç temel unsur',
+                definition:
+                  'Konu metinde üzerinde durulan olaydır. Ana fikir yazarın vermek istediği temel mesajdır. Başlık ise metni özetleyen kısa etikettir.',
+                rule: 'Konu birkaç sözcüktür ("Atatürk’ün kitap sevgisi"). Ana fikir ise tam bir yargı cümlesidir.',
+                examples: [
+                  {
+                    sentence: 'Atatürk, cephede bile yanında kitap taşır, tarih ve edebiyat okurdu.',
+                    highlight: 'Konu: Atatürk’ün okuma tutkusu',
+                    note: 'Metnin ne hakkında olduğunu anlatır.',
+                  },
+                  {
+                    sentence: 'Zor şartlarda bile öğrenmekten vazgeçmeyenler büyük işler başarır.',
+                    highlight: 'Ana Fikir',
+                    note: 'Metinden çıkaracağımız asıl mesajdır.',
+                  },
+                ],
+                question: 'Bir metnin ana fikri tek bir sözcük olabilir mi?',
+                answer: 'Hayır, ana fikir bir mesaj bildirdiği için yargı içeren tam bir cümle olmalıdır.',
+              },
+              {
+                id: 't4-s2',
+                title: 'Büyük Harflerin ve Tarihlerin Yazımı',
+                subtitle: 'Millî tarih ve özel ad yazımında dikkat edilecekler',
+                definition:
+                  'Kişi adları, yer adları, kurum adları, bayram adları ve belirli bir gün-yıl bildiren tarihlerdeki ay-gün adları büyük harfle başlar.',
+                rule: 'Sayılardan sonra gelen ekler kesme işaretiyle ayrılır ("1923’te", "1919’da").',
+                examples: [
+                  {
+                    sentence: 'Mustafa Kemal Atatürk, 19 Mayıs 1919’da Samsun’a çıktı.',
+                    highlight: '19 Mayıs 1919’da',
+                    note: 'Belirli tarih olduğu için Mayıs büyük yazılır.',
+                  },
+                  {
+                    sentence: 'Cumhuriyet Bayramı her yıl ekim ayında coşkuyla kutlanır.',
+                    highlight: 'ekim ayında',
+                    note: 'Yanında rakam yoksa ay adı küçük harfle yazılır.',
+                  },
+                ],
+                question: '"Okullar haziran ayında tatile girer." cümlesinde "haziran" neden küçük yazılmıştır?',
+                answer: 'Belirli bir gün sayısıyla birlikte kullanılmadığı için küçük harfle yazılmıştır.',
+              },
+            ],
+            sampleText: {
+              title: 'Samsun’a Doğru İlk Adım',
+              type: 'Bilgilendirici Metin',
+              readingTime: '3 dakika okuma',
+              paragraphs: [
+                '1919 yılının baharında Anadolu zorlu günlerden geçiyordu. Ancak Mustafa Kemal Paşa, milletin azmine ve bağımsızlık inancına yürekten güveniyordu.',
+                '16 Mayıs 1919’da Bandırma Vapuru ile İstanbul’dan yola çıktı. Karadeniz’in hırçın dalgalarını aşarak 19 Mayıs 1919 sabahı Samsun’a ulaştı. Bu yolculuk, bir milletin yeniden doğuşunun başlangıcıydı.',
+                'Atatürk her fırsatta "Birlik ve beraberlik içinde hareket edildiğinde aşılmayacak engel yoktur" düşüncesini halka anlattı. Samsun’da yakılan umut ışığı kısa sürede tüm yurda yayıldı.',
+              ],
+              questions: [
+                {
+                  q: 'Bu metnin konusu nedir?',
+                  a: 'Atatürk’ün 19 Mayıs 1919’da Samsun’a çıkarak Millî Mücadele’yi başlatmasıdır.',
+                },
+                {
+                  q: 'Metnin ana fikri nedir?',
+                  a: 'Bir millet birlik, beraberlik ve inançla en zor engelleri bile aşabilir.',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-5',
+            order: '05',
+            title: 'Erdemler',
+            period: 'Şubat – Mart · 4 Hafta',
+            hours: 24,
+            summary:
+              'Yardımlaşma, dürüstlük ve saygı değerleri ışığında noktalama işaretlerinin doğru kullanımını ve metin özetleme becerisini pekiştirme.',
+            keyConcepts: [
+              'Nokta, Virgül, Soru ve Ünlem İşareti',
+              'İki Nokta ve Tırnak İşareti',
+              'Metin Özetleme ve Fabl Türü',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.4.16',
+                domain: 'Yazma',
+                text: 'Noktalama işaretlerini işlevlerine uygun olarak kullanır.',
+                tip: 'Virgülün eş görevli sözcükleri ayırma görevini tahtada örneklerle gösterin.',
+              },
+              {
+                code: 'T.5.3.22',
+                domain: 'Okuma',
+                text: 'Okuduğu metni kendi cümleleriyle özetler.',
+                tip: 'Özetlemede ayrıntıların atılıp yalnızca ana olayların yazılması gerektiğini vurgulayın.',
+              },
+              {
+                code: 'T.5.3.24',
+                domain: 'Okuma',
+                text: 'Metin türlerini (fabl, hikâye, bilgilendirici metin) ayırt eder.',
+                tip: 'Fabl türünün sonunda mutlaka bir ahlak dersi veya öğüt yer aldığını hatırlatın.',
+              },
+            ],
+            slides: [
+              {
+                id: 't5-s1',
+                title: 'Temel Noktalama İşaretleri',
+                subtitle: 'Yazının anlamını netleştiren işaretler',
+                definition:
+                  'Noktalama işaretleri; duygu ve düşünceleri daha açık ifade etmek, okumayı kolaylaştırmak ve anlam karışıklığını önlemek için kullanılır.',
+                rule: 'Soru anlamı taşıyan cümlelerin sonuna soru işareti (?), heyecan bildiren cümlelerin sonuna ünlem (!) konur.',
+                examples: [
+                  {
+                    sentence: 'Pazardan elma, armut, üzüm ve şeftali aldık.',
+                    highlight: 'Virgül (,)',
+                    note: 'Eş görevli sözcükleri ayırır.',
+                  },
+                  {
+                    sentence: 'Eyvah, kitabımı okulda unutmuşum!',
+                    highlight: 'Ünlem (!)',
+                    note: 'Telaş ve şaşkınlık duygusunu belirtir.',
+                  },
+                  {
+                    sentence: 'Öğretmenimiz şöyle dedi: "Dürüstlük en büyük erdemdir."',
+                    highlight: 'İki Nokta (:) ve Tırnak (" ")',
+                    note: 'Başkasından yapılan alıntıyı göstermek için kullanılır.',
+                  },
+                ],
+                question: '"Annem pazardan domates _ biber ve salatalık aldı _" cümlesinde boşluklara hangi işaretler gelir?',
+                answer: 'İlk boşluğa virgül (,), cümle sonuna ise nokta (.) gelmelidir.',
+              },
+            ],
+            sampleText: {
+              title: 'Karınca ile Güvercin',
+              type: 'Fabl',
+              readingTime: '2 dakika okuma',
+              paragraphs: [
+                'Sıcak bir yaz günü susayan bir karınca dere kenarına inmiş. Tam su içecekken ayağı kayıp akıntıya kapılmış. Dalın üzerinde oturan güvercin bunu görünce hemen bir yaprak koparıp suya bırakmış.',
+                'Karınca yaprağın üzerine tırmanarak kıyıya çıkmış ve güvercine teşekkür etmiş. Aradan birkaç gün geçince bir avcının güvercine nişan aldığını görmüş.',
+                'Karınca hiç düşünmeden avcının ayağını ısırmış. Avcı irkilince güvercin sesi duyup uçarak kurtulmuş. İyilik yapan, gün gelir mutlaka karşılığını görür.',
+              ],
+              questions: [
+                {
+                  q: 'Bu metnin türü nedir ve neden o türe girer?',
+                  a: 'Fabldır; kahramanları hayvanlardır ve sonunda bir ders vermektedir.',
+                },
+                {
+                  q: 'Bu metni tek bir cümleyle nasıl özetlersiniz?',
+                  a: 'Güvercinin hayatını kurtardığı karınca, daha sonra güvercini avcıdan kurtararak iyiliğe iyilikle karşılık verir.',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-6',
+            order: '06',
+            title: 'Bilim ve Teknoloji',
+            period: 'Mart – Nisan · 4 Hafta',
+            hours: 24,
+            summary:
+              'Buluşlar, uzay ve teknoloji temalı metinlerle Türkçedeki ses olaylarını (ünsüz yumuşaması, benzeşmesi, ünlü düşmesi) tanıma ve grafik okuma.',
+            keyConcepts: [
+              'Ünsüz Yumuşaması (p, ç, t, k → b, c, d, ğ)',
+              'Ünsüz Benzeşmesi (Sertleşme)',
+              'Ünlü Düşmesi',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.4.13',
+                domain: 'Yazma',
+                text: 'Türkçedeki temel ses olaylarını (ünsüz yumuşaması, benzeşmesi, ünlü düşmesi) fark eder.',
+                tip: '"Fıstıkçı Şahap" sert ünsüzlerini ve "p, ç, t, k" değişimlerini sözcük kartlarıyla eşleştirin.',
+              },
+              {
+                code: 'T.5.3.28',
+                domain: 'Okuma',
+                text: 'Görsellerle, grafiklerle ve tablolarla ilgili soruları cevaplar.',
+                tip: 'Bir tablodan görünen veriyi okuma ile çıkarım yapma arasındaki farkı gösterin.',
+              },
+            ],
+            slides: [
+              {
+                id: 't6-s1',
+                title: 'Ünsüz Yumuşaması ve Ünsüz Benzeşmesi',
+                subtitle: 'Sözcükler ek alırken seslerin uyumu',
+                definition:
+                  'Sert ünsüzlerle (p, ç, t, k) biten sözcükler ünlüyle başlayan ek aldığında yumuşar (b, c, d, g/ğ). Sert ünsüzlerle (f, s, t, k, ç, ş, h, p) biten sözcüklere "c, d, g" ile başlayan ek gelirse sertleşerek "ç, t, k" olur.',
+                rule: 'Yumuşama: kitap + ı → kitabı. Benzeşme: dolap + da → dolapta.',
+                examples: [
+                  {
+                    sentence: 'Bilim insanı laboratuvardaki cihazın kapağını açtı.',
+                    highlight: 'kapak + ı → kapağı',
+                    note: 'Ünsüz Yumuşaması: Sonundaki "k" sesi "ğ"ye dönüşmüştür.',
+                  },
+                  {
+                    sentence: 'Mutfakta yeni bir deney düzeneği kurduk.',
+                    highlight: 'mutfak + da → mutfakta',
+                    note: 'Ünsüz Benzeşmesi: "d" sesi "t"ye dönüşmüştür.',
+                  },
+                  {
+                    sentence: 'Bu buluşun sırrını çözmek için aklını kullandı.',
+                    highlight: 'akıl + ı → aklı',
+                    note: 'Ünlü Düşmesi: İkinci hecedeki "ı" ünlüsü düşmüştür.',
+                  },
+                ],
+                question: '"Ağaç + a" ve "Sokak + da" sözcükleri ek aldığında nasıl yazılır?',
+                answer: 'Ağaca (ünsüz yumuşaması: ç → c) ve Sokakta (ünsüz benzeşmesi: d → t).',
+              },
+            ],
+            sampleText: {
+              title: 'Gökyüzünün Haritasını Çizen Teleskop',
+              type: 'Bilgilendirici Metin',
+              readingTime: '3 dakika okuma',
+              paragraphs: [
+                'İnsanlık yüzyıllar boyunca gece gökyüzüne bakıp yıldızların sırrını merak etti. İlk mercekli teleskobun geliştirilmesiyle uzak gezegenler ve Ay’ın kraterleri daha yakından incelenebildi.',
+                'Günümüzde uzaya gönderilen modern teleskoplar, atmosferin ötesinden çok net fotoğraflar çekmektedir. Bilim insanları bu görüntüleri inceleyerek yeni yıldız oluşumlarını gözlemler.',
+                'Merak duygusu ve düzenli araştırma sayesinde gökyüzüne dair bilgimiz her gün biraz daha artmaktadır.',
+              ],
+              questions: [
+                {
+                  q: 'Uzay teleskoplarının Dünya’daki teleskoplara göre avantajı nedir?',
+                  a: 'Atmosferin ötesinde oldukları için çok daha net görüntüler çekebilmeleridir.',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-7',
+            order: '07',
+            title: 'Sağlık ve Spor',
+            period: 'Nisan – Mayıs · 4 Hafta',
+            hours: 24,
+            summary:
+              'Sağlıklı yaşam ve takım ruhu ekseninde eş sesli (sesteş) sözcükleri, isim-sıfat temel ayrımını ve hikâye unsurlarını (olay, kişi, yer, zaman) çözümleme.',
+            keyConcepts: [
+              'Eş Sesli (Sesteş) Sözcükler',
+              'Hikâye Unsurları (Olay, Kişi, Yer, Zaman)',
+              'İsim ve Sıfat Ayrımı',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.3.7b',
+                domain: 'Okuma',
+                text: 'Eş sesli (sesteş) kelimelerin farklı anlamlarını ayırt eder.',
+                tip: '"Yüz, gül, çay, ben, kaz" sözcüklerini tahtaya yazıp iki farklı anlamda cümle isteyin.',
+              },
+              {
+                code: 'T.5.3.21',
+                domain: 'Okuma',
+                text: 'Hikâye edici metinlerdeki olay, kişi, yer ve zaman unsurlarını belirler.',
+                tip: 'Tahtaya 4 kutulu hikâye haritası çizerek okunan öykünün unsurlarını yerleştirin.',
+              },
+              {
+                code: 'T.5.3.11',
+                domain: 'Okuma',
+                text: 'Varlıkları karşılayan sözcükleri (isim) ve onları niteleyen sözcükleri (sıfat) fark eder.',
+                tip: '"Kırmızı top", "hızlı koşucu" örnekleriyle ismin önüne gelen sıfatları gösterin.',
+              },
+            ],
+            slides: [
+              {
+                id: 't7-s1',
+                title: 'Eş Sesli (Sesteş) Sözcükler',
+                subtitle: 'Yazılışı aynı, anlamı tamamen farklı sözcükler',
+                definition:
+                  'Yazılışları ve okunuşları aynı olduğu hâlde aralarında hiçbir anlam bağı bulunmayan sözcüklere eş sesli (sesteş) sözcükler denir.',
+                rule: 'Bir sözcüğün gerçek anlamı ile mecaz anlamı eş sesli sayılmaz. Anlamlar tamamen farklı olmalıdır ("çay": içecek ve akarsu).',
+                examples: [
+                  {
+                    sentence: 'Yaz tatilinde denizde her sabah yarım saat yüzdüm.',
+                    highlight: 'yüz- (eylem)',
+                    note: 'Suda ilerlemek anlamında.',
+                  },
+                  {
+                    sentence: 'Basketbol maçında takımımız tam yüz sayı attı.',
+                    highlight: 'yüz (sayı)',
+                    note: 'Sayı adı olarak sesteşidir.',
+                  },
+                ],
+                question: '"Bin" sözcüğünü iki farklı anlamıyla iki ayrı cümlede kullanır mısınız?',
+                answer: '1) Köprüden bin kişi geçti (sayı). · 2) Sabah erkenden okul servisine bindik (eylem).',
+              },
+              {
+                id: 't7-s2',
+                title: 'Hikâye Unsurları',
+                subtitle: 'Her öyküyü ayakta tutan 4 temel yapı taşı',
+                definition:
+                  'Anlatılan durum Olay, olayın gerçekleştiği çevre Yer, yaşandığı süre Zaman ve olayı yaşayan varlıklar Kişiler olarak adlandırılır.',
+                rule: '"Ne oldu?, Kim yaşadı?, Nerede geçti?, Ne zaman oldu?" sorularını sormak dört unsuru ortaya çıkarır.',
+                examples: [
+                  {
+                    sentence: 'Cumartesi sabahı okulun spor salonunda basketbol turnuvası başladı.',
+                    highlight: 'Zaman: Cumartesi sabahı · Yer: Spor salonu',
+                    note: 'Zaman ve mekân net verilmiştir.',
+                  },
+                ],
+                question: 'Bir hikâyede zaman açıkça yazılmamışsa neye bakarak tahmin edebiliriz?',
+                answer: 'Kıyafetlere, hava durumuna veya mevsim ipuçlarına bakabiliriz.',
+              },
+            ],
+            sampleText: {
+              title: 'Son Saniye Pası',
+              type: 'Hikâye Edici Metin',
+              readingTime: '2 dakika okuma',
+              paragraphs: [
+                'Mayıs ayının güneşli bir öğleden sonrasıydı. 5-A sınıfı takımı, okul bahçesindeki final maçında heyecanla mücadele ediyordu.',
+                'Skor berabereyken kaptan Mert topu aldı. Kendi başına şut atmak yerine, potanın altında boşta bekleyen hızlı arkadaşı Arda’ya pas verdi. Arda topu sayıya çevirdi.',
+                'Bitiş düdüğü çaldığında tüm takım sevinçle sarıldı. Mert o gün, kazanmanın sırrının bireysel gösterişte değil, takım oyununda olduğunu bir kez daha anladı.',
+              ],
+              questions: [
+                {
+                  q: 'Metnin hikâye unsurlarını (olay, kişi, yer, zaman) sıralayınız.',
+                  a: 'Olay: Final maçının son saniye pasıyla kazanılması · Kişiler: Mert, Arda ve 5-A takımı · Yer: Okul bahçesi · Zaman: Mayıs ayında güneşli bir öğleden sonra.',
+                },
+              ],
+            },
+          },
+          {
+            id: 'tema-8',
+            order: '08',
+            title: 'Okuma Kültürü',
+            period: 'Mayıs – Haziran · 4 Hafta',
+            hours: 24,
+            summary:
+              'Kitap sevgisi ve şiir dünyasıyla dize, kıta ve ana duygu kavramlarını pekiştirme; yıl sonu yazım-noktalama ve anlam bütünlüğü değerlendirmesi.',
+            keyConcepts: [
+              'Şiir Bilgisi: Dize, Kıta ve Ana Duygu',
+              'Yazım Yanlışlarını Düzeltme',
+              'Yaratıcı Yazma',
+            ],
+            kazanimlar: [
+              {
+                code: 'T.5.3.17',
+                domain: 'Okuma',
+                text: 'Şiirin şekil özelliklerini (dize, kıta) ve ana duygusunu belirler.',
+                tip: 'Düz yazıda "ana fikir", şiirde ise "ana duygu" arandığını vurgulayın.',
+              },
+              {
+                code: 'T.5.4.18',
+                domain: 'Yazma',
+                text: 'Yıl boyunca öğrenilen yazım ve noktalama kurallarını tüm yazılarında uygular.',
+                tip: 'Sınıf içi "Yazım ve Noktalama Ustası" oyunuyla yıl sonu tekrarı yapın.',
+              },
+            ],
+            slides: [
+              {
+                id: 't8-s1',
+                title: 'Şiir Bilgisi: Dize, Kıta ve Ana Duygu',
+                subtitle: 'Duyguların ritmik anlatımı',
+                definition:
+                  'Şiirin her bir satırına dize (mısra), dört dizeden oluşan bölümüne kıta (dörtlük) denir. Şiirin okuyucuda uyandırdığı temel his ise ana duygudur.',
+                rule: 'Düzyazıda mesaj (ana fikir), şiirde ise his (özlem, sevgi, umut) ön plandadır.',
+                examples: [
+                  {
+                    sentence: 'Bir kitap açtım akşamüstü / Sayfalarında dünya vardı / Kelimeler kanatlandı / Hayallerim göğe vardı.',
+                    highlight: '4 Dize = 1 Kıta (Dörtlük)',
+                    note: 'Ana duygu: Okuma heyecanı ve hayal gücü.',
+                  },
+                ],
+                question: 'Şiirdeki "ana duygu" ile öyküdeki "ana fikir" arasındaki fark nedir?',
+                answer: 'Ana fikir bir düşünce/öğüt cümlesidir; ana duygu ise sevgi, özlem, sevinç gibi bir histir.',
+              },
+            ],
+            sampleText: {
+              title: 'Sayfalar Arasındaki Yolcu',
+              type: 'Şiir',
+              readingTime: '2 dakika okuma',
+              paragraphs: [
+                'Açılınca kapağı eski bir kitabın,\nBambaşka diyarlara açılır kapın.\nKimi zaman bir gemi, kimi zaman bir kuş,\nSeni bekler sessizce nice güzel buluş.',
+                'Her satır bir merdiven, çıkarır göklere,\nIşık taşır kalbinden bütün yüreklere.\nOkudukça büyürsün, bilginle parlar iz,\nKitaplarla aydınlanır yarınlarımız temiz.',
+              ],
+              questions: [
+                {
+                  q: 'Bu şiir kaç kıtadan ve kaç dizeden oluşmaktadır?',
+                  a: '2 kıtadan (dörtlükten) ve toplam 8 dizeden oluşmaktadır.',
+                },
+                {
+                  q: 'Şiirin ana duygusu nedir?',
+                  a: 'Kitap sevgisi ve okumanın verdiği heyecan.',
+                },
+              ],
+            },
+          },
+        ];
+
+        /* =========================================================
+           2. OYUN VERİLERİ
+           ========================================================= */
+        var WORD_PAIRS = [
+          { id: 'es-1', left: 'Kuvvet', right: 'Güç', cat: 'es' },
+          { id: 'es-2', left: 'Misafir', right: 'Konuk', cat: 'es' },
+          { id: 'es-3', left: 'Sual', right: 'Soru', cat: 'es' },
+          { id: 'es-4', left: 'Yanıt', right: 'Cevap', cat: 'es' },
+          { id: 'es-5', left: 'Öğrenci', right: 'Talebe', cat: 'es' },
+          { id: 'es-6', left: 'Hekim', right: 'Doktor', cat: 'es' },
+          { id: 'es-7', left: 'Armağan', right: 'Hediye', cat: 'es' },
+          { id: 'es-8', left: 'Mektep', right: 'Okul', cat: 'es' },
+          { id: 'es-9', left: 'Sene', right: 'Yıl', cat: 'es' },
+          { id: 'es-10', left: 'Vatan', right: 'Yurt', cat: 'es' },
+          { id: 'es-11', left: 'Öykü', right: 'Hikâye', cat: 'es' },
+          { id: 'es-12', left: 'Kalp', right: 'Yürek', cat: 'es' },
+          { id: 'zit-1', left: 'Büyük', right: 'Küçük', cat: 'zit' },
+          { id: 'zit-2', left: 'Erken', right: 'Geç', cat: 'zit' },
+          { id: 'zit-3', left: 'Cömert', right: 'Cimri', cat: 'zit' },
+          { id: 'zit-4', left: 'Taze', right: 'Bayat', cat: 'zit' },
+          { id: 'zit-5', left: 'Aydınlık', right: 'Karanlık', cat: 'zit' },
+          { id: 'zit-6', left: 'Sert', right: 'Yumuşak', cat: 'zit' },
+          { id: 'zit-7', left: 'Hızlı', right: 'Yavaş', cat: 'zit' },
+          { id: 'zit-8', left: 'Kalabalık', right: 'Tenha', cat: 'zit' },
+          { id: 'zit-9', left: 'Acemi', right: 'Usta', cat: 'zit' },
+          { id: 'zit-10', left: 'Barış', right: 'Savaş', cat: 'zit' },
+          { id: 'zit-11', left: 'İleri', right: 'Geri', cat: 'zit' },
+          { id: 'zit-12', left: 'Dolu', right: 'Boş', cat: 'zit' },
+        ];
+
+        var ROOT_QUESTIONS = [
+          { word: 'Gözlük', root: 'Göz', suffix: '-lük', type: 'Yapım Eki', exp: '"Göz" organ adından "gözlük" araç adını türettiği için yapım ekidir.' },
+          { word: 'Kitaplar', root: 'Kitap', suffix: '-lar', type: 'Çekim Eki', exp: '"-lar" çoğul eki sözcüğün anlamını değiştirmez; çekim ekidir.' },
+          { word: 'Simitçi', root: 'Simit', suffix: '-çi', type: 'Yapım Eki', exp: '"Simit" yiyeceğinden "simit satan kişi" anlamında yeni sözcük türetmiştir.' },
+          { word: 'Okulda', root: 'Okul', suffix: '-da', type: 'Çekim Eki', exp: '"-da" bulunma hâl eki cümledeki yeri bildirir; anlamı değiştirmez.' },
+          { word: 'Tuzluk', root: 'Tuz', suffix: '-luk', type: 'Yapım Eki', exp: '"Tuz"dan tuzun konulduğu kap anlamında yeni bir isim türetmiştir.' },
+          { word: 'Evimiz', root: 'Ev', suffix: '-imiz', type: 'Çekim Eki', exp: '"-imiz" iyelik eki evin kime ait olduğunu bildirir; çekim ekidir.' },
+          { word: 'Bilgili', root: 'Bilgi', suffix: '-li', type: 'Yapım Eki', exp: '"Bilgi" isminden "bilgisi olan" anlamında yeni sözcük türetmiştir.' },
+          { word: 'Kalemler', root: 'Kalem', suffix: '-ler', type: 'Çekim Eki', exp: '"-ler" çoğul ekidir; kalemin anlamını değiştirmez.' },
+          { word: 'Yolcu', root: 'Yol', suffix: '-cu', type: 'Yapım Eki', exp: '"Yol"dan "yolculuk yapan kişi" anlamında yeni sözcük türetmiştir.' },
+          { word: 'Bahçeye', root: 'Bahçe', suffix: '-ye', type: 'Çekim Eki', exp: '"-e/-ye" yönelme hâl ekidir; yeni bir varlık adı oluşturmaz.' },
+          { word: 'Silgisiz', root: 'Silgi', suffix: '-siz', type: 'Yapım Eki', exp: '"-siz" yokluk eki "silgisi olmayan" anlamında yeni sözcük türetmiştir.' },
+          { word: 'Defterim', root: 'Defter', suffix: '-im', type: 'Çekim Eki', exp: '"-im" iyelik eki defterin bana ait olduğunu gösterir.' },
+        ];
+
+        var SENTENCE_ITEMS = [
+          { cat: 'gercek_mecaz', sentence: 'Arkadaşımın kırıcı sözleri beni derinden üzdü.', word: 'kırıcı', ans: 'Mecaz Anlam', opts: ['Gerçek Anlam', 'Mecaz Anlam'], exp: '"Kırıcı" burada fiziksel kırma değil, gönül inciten anlamında mecazdır.' },
+          { cat: 'gercek_mecaz', sentence: 'Masanın üzerindeki cam bardak yere düşünce kırıldı.', word: 'kırıldı', ans: 'Gerçek Anlam', opts: ['Gerçek Anlam', 'Mecaz Anlam'], exp: 'Bardağın parçalara ayrılması sözcüğün ilk (gerçek) anlamıdır.' },
+          { cat: 'gercek_mecaz', sentence: 'Yeni öğretmenimiz sınıfımıza çok sıcak davrandı.', word: 'sıcak', ans: 'Mecaz Anlam', opts: ['Gerçek Anlam', 'Mecaz Anlam'], exp: '"Sıcak" burada ısı değil, samimi davranış anlamındadır.' },
+          { cat: 'gercek_mecaz', sentence: 'Fırından yeni çıkan ekmeğin sıcak kokusu sokağı sardı.', word: 'sıcak', ans: 'Gerçek Anlam', opts: ['Gerçek Anlam', 'Mecaz Anlam'], exp: 'Yüksek ısıya sahip olma durumu gerçek anlamdır.' },
+          { cat: 'oznel_nesnel', sentence: 'Ankara, Türkiye Cumhuriyeti’nin başkentidir.', ans: 'Nesnel Yargı', opts: ['Öznel Yargı', 'Nesnel Yargı'], exp: 'Herkes tarafından doğrulanabilen, kanıtlanabilir bir bilgidir.' },
+          { cat: 'oznel_nesnel', sentence: 'Yaz tatilinde okuduğum en eğlenceli kitap buydu.', ans: 'Öznel Yargı', opts: ['Öznel Yargı', 'Nesnel Yargı'], exp: '"En eğlenceli" kişisel bir beğeni ve görüş bildirir.' },
+          { cat: 'oznel_nesnel', sentence: 'Cumhuriyet 29 Ekim 1923 tarihinde ilan edilmiştir.', ans: 'Nesnel Yargı', opts: ['Öznel Yargı', 'Nesnel Yargı'], exp: 'Tarihî ve kanıtlanabilir kesin bir olgudur.' },
+          { cat: 'oznel_nesnel', sentence: 'Sonbaharda dökülen sarı yapraklar insanın içine hüzün verir.', ans: 'Öznel Yargı', opts: ['Öznel Yargı', 'Nesnel Yargı'], exp: 'Yaprakların hüzün verip vermemesi kişiden kişiye değişir.' },
+          { cat: 'neden_amac', sentence: 'Hava çok soğuduğu için kalın paltosunu giydi.', ans: 'Neden-Sonuç', opts: ['Neden-Sonuç', 'Amaç-Sonuç'], exp: 'Havanın soğuması gerçekleşmiş bir nedendir.' },
+          { cat: 'neden_amac', sentence: 'İngilizcesini geliştirmek amacıyla her gün kitap okuyor.', ans: 'Amaç-Sonuç', opts: ['Neden-Sonuç', 'Amaç-Sonuç'], exp: 'İngilizceyi geliştirmek henüz ulaşılmak istenen bir hedeftir.' },
+          { cat: 'neden_amac', sentence: 'Yol çalışması nedeniyle otobüs durağa geç geldi.', ans: 'Neden-Sonuç', opts: ['Neden-Sonuç', 'Amaç-Sonuç'], exp: 'Yol çalışması otobüsün gecikmesine sebep olmuştur.' },
+          { cat: 'neden_amac', sentence: 'Doğayı korumak için bahçeye onlarca fidan diktik.', ans: 'Amaç-Sonuç', opts: ['Neden-Sonuç', 'Amaç-Sonuç'], exp: 'Fidan dikme eylemi "doğayı koruma" amacıyla yapılmıştır.' },
+        ];
+
+        var SPELLING_ITEMS = [
+          {
+            mode: 'yazim',
+            prompt: 'Yazımı yanlış olan sözcüğü bulunuz:',
+            tokens: ['Atatürk', '19', 'mayıs', '1919’da', 'Samsun’a', 'çıktı.'],
+            wrongIdx: 2,
+            corrected: 'Mayıs',
+            exp: 'Belirli bir tarih bildiren gün ve ay adları büyük harfle başlar (19 Mayıs).',
+          },
+          {
+            mode: 'noktalama',
+            prompt: 'Boşluğa gelmesi gereken doğru noktalama işaretini seçiniz:',
+            sentence: 'Pazardan çilek ___ kiraz ve şeftali aldık.',
+            opts: [',', '.', '?', '!'],
+            correct: ',',
+            exp: 'Eş görevli sözcükleri (meyveleri) ayırmak için virgül (,) kullanılır.',
+          },
+          {
+            mode: 'yazim',
+            prompt: 'Yazımı yanlış olan sözcüğü bulunuz:',
+            tokens: ['Yarın', 'bende', 'sizinle', 'kütüphaneye', 'gelmek', 'istiyorum.'],
+            wrongIdx: 1,
+            corrected: 'ben de',
+            exp: 'Bağlaç olan "de" cümleden çıkarıldığında anlam bozulmaz ve her zaman ayrı yazılır.',
+          },
+          {
+            mode: 'noktalama',
+            prompt: 'Boşluğa gelmesi gereken doğru noktalama işaretini seçiniz:',
+            sentence: 'Ödevlerini zamanında bitirebildin mi ___',
+            opts: ['.', ',', '?', ':'],
+            correct: '?',
+            exp: 'Soru anlamı taşıyan cümlelerin sonuna soru işareti (?) konur.',
+          },
+          {
+            mode: 'yazim',
+            prompt: 'Yazımı yanlış olan sözcüğü bulunuz:',
+            tokens: ['Sınıfımızdaki', 'herkes', 'herşeyin', 'en', 'iyisini', 'hak ediyor.'],
+            wrongIdx: 2,
+            corrected: 'her şeyin',
+            exp: '"Şey" sözcüğü her zaman kendinden önceki sözcükten ayrı yazılır (her şey).',
+          },
+          {
+            mode: 'noktalama',
+            prompt: 'Boşluğa gelmesi gereken doğru noktalama işaretini seçiniz:',
+            sentence: 'Yaşasın, yarın okul gezisine gidiyoruz ___',
+            opts: ['.', '!', '?', ','],
+            correct: '!',
+            exp: 'Sevinç, heyecan ve coşku bildiren cümlelerin sonuna ünlem (!) konur.',
+          },
+          {
+            mode: 'yazim',
+            prompt: 'Yazımı yanlış olan sözcüğü bulunuz:',
+            tokens: ['Kardeşim', 'ankara’daki', 'müzeyi', 'ziyaret', 'etmek', 'istiyor.'],
+            wrongIdx: 1,
+            corrected: 'Ankara’daki',
+            exp: 'Şehir adları özel isimdir; büyük harfle başlar ve kesme işaretiyle ayrılır.',
+          },
+          {
+            mode: 'noktalama',
+            prompt: 'Boşluğa gelmesi gereken doğru noktalama işaretini seçiniz:',
+            sentence: 'Öğretmenimiz seslendi ___ "Lütfen defterlerinizi açın."',
+            opts: ['.', ',', ':', '?'],
+            correct: ':',
+            exp: 'Alıntı veya açıklama yapılacak cümlelerin sonuna iki nokta (:) konur.',
+          },
+        ];
+
+        /* =========================================================
+           3. SES EFEKTLERİ (Web Audio API)
+           ========================================================= */
+        var audioCtx = null;
+        function playTone(type) {
+          if (!state.soundEnabled) return;
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            var now = audioCtx.currentTime;
+            var beep = function (freq, start, dur, vol) {
+              var osc = audioCtx.createOscillator();
+              var gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(start);
+              osc.stop(start + dur + 0.02);
+            };
+            if (type === 'click') beep(520, now, 0.06, 0.04);
+            else if (type === 'correct') {
+              beep(523.25, now, 0.13, 0.08);
+              beep(659.25, now + 0.09, 0.2, 0.09);
+            } else if (type === 'wrong') {
+              beep(240, now, 0.15, 0.07);
+              beep(195, now + 0.1, 0.18, 0.06);
+            } else if (type === 'win') {
+              beep(523.25, now, 0.14, 0.08);
+              beep(659.25, now + 0.1, 0.14, 0.08);
+              beep(783.99, now + 0.2, 0.18, 0.09);
+              beep(1046.5, now + 0.32, 0.3, 0.1);
+            } else if (type === 'bell') {
+              beep(880, now, 0.4, 0.1);
+              beep(1318.5, now + 0.06, 0.35, 0.06);
+            }
+          } catch (e) {}
+        }
+
+        /* =========================================================
+           4. KALICI DURUM YÖNETİMİ (localStorage)
+           ========================================================= */
+        function loadJSON(key, fallback) {
+          try {
+            var raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+        function saveJSON(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+
+        var state = {
+          section: 'curriculum',
+          boardMode: false,
+          selectedThemeId: CURRICULUM[0].id,
+          themeTab: 'kazanimlar',
+          largeText: false,
+          revealed: {},
+          slideIndex: 0,
+          boardAnswer: false,
+          boardFontLarge: false,
+          soundEnabled: loadJSON('turkce5_sound', true),
+          completed: loadJSON('turkce5_kazanimlar', {}),
+          notes: loadJSON('turkce5_notes', {}),
+
+          // Oyun durumu
+          activeGame: null,
+          wordGame: {
+            phase: 'TITLE',
+            deck: 'karisik',
+            teamMode: false,
+            pairs: [],
+            rightList: [],
+            selLeft: null,
+            matched: [],
+            wrongPair: null,
+            attempts: 0,
+            turn: 'A',
+            scores: { A: 0, B: 0 },
+            msg: 'Soldan bir sözcük seçin, ardından sağdan eşleşen sözcüğü tıklayın.',
+          },
+          rootGame: { phase: 'TITLE', list: [], idx: 0, chosen: null, score: 0 },
+          sentGame: { phase: 'TITLE', filter: 'all', list: [], idx: 0, chosen: null, score: 0 },
+          spellGame: { phase: 'TITLE', list: [], idx: 0, ans: null, score: 0 },
+
+          // Sınıf Araçları
+          timerSec: 300,
+          timerRunning: false,
+          teams: loadJSON('turkce5_teams', [
+            { id: 't1', name: 'A Takımı', score: 0 },
+            { id: 't2', name: 'B Takımı', score: 0 },
+            { id: 't3', name: 'C Takımı', score: 0 },
+          ]),
+          studentText: loadJSON(
+            'turkce5_students_raw',
+            'Ahmet Yılmaz\nZeynep Kaya\nElif Demir\nKerem Şahin\nDefne Aydın\nMert Çelik\nEce Arslan\nEmir Koç\nAzra Yıldız\nYusuf Öztürk'
+          ),
+          pickedStudent: null,
+          usedStudents: [],
+          scratchpad: loadJSON('turkce5_scratchpad_raw', ''),
+        };
+
+        var timerInterval = null;
+        function syncTimerInterval() {
+          if (state.timerRunning && !timerInterval) {
+            timerInterval = setInterval(function () {
+              if (state.timerSec <= 1) {
+                state.timerSec = 0;
+                state.timerRunning = false;
+                clearInterval(timerInterval);
+                timerInterval = null;
+                playTone('bell');
+              } else {
+                state.timerSec -= 1;
+              }
+              var disp = document.getElementById('timer-display');
+              var st = document.getElementById('timer-status');
+              if (disp && st) {
+                disp.textContent = formatTime(state.timerSec);
+                disp.style.color = state.timerSec === 0 ? 'var(--danger)' : 'var(--ink)';
+                st.textContent =
+                  state.timerSec === 0
+                    ? 'Süre Doldu'
+                    : state.timerRunning
+                    ? 'Sayaç Çalışıyor'
+                    : 'Hazır';
+              } else {
+                render();
+              }
+            }, 1000);
+          } else if (!state.timerRunning && timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }
+
+        function formatTime(sec) {
+          var m = Math.floor(sec / 60);
+          var s = sec % 60;
+          return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function shuffle(arr) {
+          var copy = arr.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        function esc(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function getTheme() {
+          for (var i = 0; i < CURRICULUM.length; i++) {
+            if (CURRICULUM[i].id === state.selectedThemeId) return CURRICULUM[i];
+          }
+          return CURRICULUM[0];
+        }
+
+        /* =========================================================
+           5. EKRAN ÇİZİMİ (RENDER)
+           ========================================================= */
+        function renderHeroIllustration() {
+          return (
+            '<svg viewBox="0 0 420 240" width="100%" height="100%" aria-label="Türkçe Öğretmen Masası İllüstrasyonu" style="max-width:380px">' +
+            '<rect x="20" y="165" width="380" height="16" rx="4" fill="#cbd5e1"/>' +
+            '<rect x="44" y="135" width="132" height="30" rx="4" fill="#1e3a8a"/>' +
+            '<rect x="52" y="142" width="116" height="4" rx="2" fill="#93c5fd" opacity="0.5"/>' +
+            '<rect x="56" y="108" width="112" height="27" rx="4" fill="#047857"/>' +
+            '<rect x="64" y="116" width="96" height="4" rx="2" fill="#a7f3d0" opacity="0.6"/>' +
+            '<path d="M196 165 L196 74 Q248 64 282 82 L282 165 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' +
+            '<path d="M282 82 Q316 64 368 74 L368 165 L282 165 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
+            '<line x1="212" y1="98" x2="264" y2="94" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="212" y1="112" x2="264" y2="108" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="212" y1="126" x2="254" y2="123" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="298" y1="94" x2="350" y2="98" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="298" y1="108" x2="350" y2="112" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="298" y1="122" x2="338" y2="125" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+            '<rect x="86" y="54" width="52" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<path d="M98 70 L126 70 M112 70 L112 96" stroke="#1e40af" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="226" y1="152" x2="344" y2="152" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>' +
+            '<polygon points="344,149 358,152 344,155" fill="#0f172a"/>' +
+            '</svg>'
+          );
+        }
+
+        function renderCurriculum() {
+          var theme = getTheme();
+          var totalK = 0;
+          var doneK = 0;
+          for (var i = 0; i < CURRICULUM.length; i++) {
+            var ks = CURRICULUM[i].kazanimlar;
+            totalK += ks.length;
+            for (var j = 0; j < ks.length; j++) {
+              if (state.completed[ks[j].code]) doneK++;
+            }
+          }
+          var pct = totalK ? Math.round((doneK / totalK) * 100) : 0;
+
+          var themeDone = 0;
+          for (var x = 0; x < theme.kazanimlar.length; x++) {
+            if (state.completed[theme.kazanimlar[x].code]) themeDone++;
+          }
+
+          var sidebarHtml = '';
+          for (var t = 0; t < CURRICULUM.length; t++) {
+            var item = CURRICULUM[t];
+            var isSel = item.id === theme.id;
+            var dCount = 0;
+            for (var k = 0; k < item.kazanimlar.length; k++) {
+              if (state.completed[item.kazanimlar[k].code]) dCount++;
+            }
+            sidebarHtml +=
+              '<button type="button" class="theme-btn ' +
+              (isSel ? 'active' : '') +
+              '" data-action="select-theme" data-id="' +
+              item.id +
+              '">' +
+              '<div>' +
+              '<div class="theme-btn-title"><span class="font-mono tabular-nums" style="opacity:0.6;margin-right:6px">' +
+              item.order +
+              '.</span>' +
+              esc(item.title) +
+              '</div>' +
+              '<div class="theme-btn-sub">' +
+              esc(item.period) +
+              ' · <span class="font-mono tabular-nums">' +
+              dCount +
+              '/' +
+              item.kazanimlar.length +
+              '</span></div>' +
+              '</div>' +
+              '<span aria-hidden="true">›</span>' +
+              '</button>';
+          }
+
+          var tabContentHtml = '';
+          if (state.themeTab === 'kazanimlar') {
+            var rows = '';
+            for (var r = 0; r < theme.kazanimlar.length; r++) {
+              var kz = theme.kazanimlar[r];
+              var isDone = Boolean(state.completed[kz.code]);
+              rows +=
+                '<div class="kazanim-row">' +
+                '<button type="button" class="check-box ' +
+                (isDone ? 'checked' : '') +
+                '" data-action="toggle-kazanim" data-code="' +
+                kz.code +
+                '" aria-label="' +
+                kz.code +
+                ' işaretle">' +
+                (isDone ? '✓' : '') +
+                '</button>' +
+                '<div style="flex:1;min-width:0">' +
+                '<div class="meta-line" style="margin-bottom:4px">' +
+                '<strong class="font-mono tabular-nums" style="color:var(--ink)">' +
+                kz.code +
+                '</strong><span>·</span><span>' +
+                esc(kz.domain) +
+                '</span>' +
+                (isDone ? '<span>·</span><span style="color:var(--success);font-weight:600">İşlendi</span>' : '') +
+                '</div>' +
+                '<p style="font-size:14px;margin-bottom:4px;' +
+                (isDone ? 'color:var(--ink-muted);text-decoration:line-through' : 'font-weight:500;color:var(--ink)') +
+                '">' +
+                esc(kz.text) +
+                '</p>' +
+                '<p style="font-size:12px;color:var(--ink-secondary)"><strong>Öğretmen İpucu:</strong> ' +
+                esc(kz.tip) +
+                '</p>' +
+                '</div></div>';
+            }
+
+            tabContentHtml =
+              '<div>' +
+              rows +
+              '</div>' +
+              '<div style="padding-top:20px;border-top:1px solid var(--border);margin-top:20px">' +
+              '<label for="theme-note-box" style="display:block;font-size:14px;font-weight:600;margin-bottom:4px">Bu Tema İçin Öğretmen Ders Notu</label>' +
+              '<p style="font-size:12px;color:var(--ink-muted);margin-bottom:8px">Sınıfta verilecek ödevler ve ek notlar tarayıcınızda otomatik saklanır.</p>' +
+              '<textarea id="theme-note-box" rows="3" class="textarea-box" data-note-theme="' +
+              theme.id +
+              '" placeholder="Örn: 5-A şubesinde eş anlamlı sözcükler oyunu oynandı...">' +
+              esc(state.notes[theme.id] || '') +
+              '</textarea></div>';
+          } else if (state.themeTab === 'konular') {
+            var slidesHtml = '';
+            for (var s = 0; s < theme.slides.length; s++) {
+              var sl = theme.slides[s];
+              var ansKey = 'slide-' + sl.id;
+              var exHtml = '';
+              for (var e = 0; e < sl.examples.length; e++) {
+                var ex = sl.examples[e];
+                exHtml +=
+                  '<div class="example-item">' +
+                  '<div style="font-size:14px;font-weight:600;margin-bottom:4px">' +
+                  esc(ex.sentence) +
+                  '</div>' +
+                  '<div class="meta-line"><strong style="color:var(--accent)">' +
+                  esc(ex.highlight) +
+                  '</strong><span>·</span><span>' +
+                  esc(ex.note) +
+                  '</span></div>' +
+                  '</div>';
+              }
+              slidesHtml +=
+                '<article style="padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--border)">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">' +
+                '<div>' +
+                '<div class="font-mono tabular-nums" style="font-size:12px;color:var(--ink-muted)">Konu ' +
+                (s + 1) +
+                ' / ' +
+                theme.slides.length +
+                '</div>' +
+                '<h3 style="font-size:20px;font-weight:700;margin-top:2px">' +
+                esc(sl.title) +
+                '</h3>' +
+                '<div style="font-size:13px;color:var(--ink-muted)">' +
+                esc(sl.subtitle) +
+                '</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-outline" data-action="open-board" data-id="' +
+                theme.id +
+                '">Sunumda Aç</button>' +
+                '</div>' +
+                '<p style="font-size:14px;color:var(--ink-secondary)">' +
+                esc(sl.definition) +
+                '</p>' +
+                '<div class="rule-box"><strong>Altın Kural: </strong>' +
+                esc(sl.rule) +
+                '</div>' +
+                '<div class="example-list">' +
+                exHtml +
+                '</div>' +
+                '<div class="rule-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">' +
+                '<div>' +
+                '<div style="font-size:12px;font-weight:600;color:var(--ink-secondary)">Sınıf Tartışma Sorusu</div>' +
+                '<div style="font-size:14px;font-weight:500">' +
+                esc(sl.question) +
+                '</div>' +
+                (state.revealed[ansKey]
+                  ? '<div style="font-size:14px;font-weight:600;color:var(--success);margin-top:6px">Yanıt: ' +
+                    esc(sl.answer) +
+                    '</div>'
+                  : '') +
+                '</div>' +
+                '<button type="button" class="btn btn-outline" data-action="toggle-reveal" data-key="' +
+                ansKey +
+                '">' +
+                (state.revealed[ansKey] ? 'Yanıtı Gizle' : 'Yanıtı Göster') +
+                '</button>' +
+                '</div>' +
+                '</article>';
+            }
+            tabContentHtml = slidesHtml;
+          } else {
+            var parasHtml = '';
+            for (var p = 0; p < theme.sampleText.paragraphs.length; p++) {
+              parasHtml +=
+                '<p style="margin-bottom:14px;white-space:pre-line;font-size:' +
+                (state.largeText ? '20px' : '16px') +
+                ';line-height:1.7">' +
+                esc(theme.sampleText.paragraphs[p]) +
+                '</p>';
+            }
+            var qsHtml = '';
+            for (var q = 0; q < theme.sampleText.questions.length; q++) {
+              var qItem = theme.sampleText.questions[q];
+              var qKey = theme.id + '-q-' + q;
+              qsHtml +=
+                '<div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">' +
+                '<div>' +
+                '<div style="font-size:14px;font-weight:500"><span class="font-mono" style="color:var(--ink-muted);margin-right:6px">' +
+                (q + 1) +
+                '.</span>' +
+                esc(qItem.q) +
+                '</div>' +
+                (state.revealed[qKey]
+                  ? '<div style="font-size:14px;font-weight:600;color:var(--success);margin-top:4px;padding-left:18px">Cevap: ' +
+                    esc(qItem.a) +
+                    '</div>'
+                  : '') +
+                '</div>' +
+                '<button type="button" class="btn btn-secondary" data-action="toggle-reveal" data-key="' +
+                qKey +
+                '">' +
+                (state.revealed[qKey] ? 'Gizle' : 'Cevabı Gör') +
+                '</button>' +
+                '</div>';
+            }
+            tabContentHtml =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">' +
+              '<div><div class="meta-line"><span>' +
+              esc(theme.sampleText.type) +
+              '</span><span>·</span><span>' +
+              esc(theme.sampleText.readingTime) +
+              '</span></div><h3 style="font-size:22px;font-weight:700;margin-top:4px">' +
+              esc(theme.sampleText.title) +
+              '</h3></div>' +
+              '<button type="button" class="btn btn-secondary" data-action="toggle-large-text">' +
+              (state.largeText ? 'Standart Yazı Boyutu' : 'Tahta İçin Büyüt') +
+              '</button>' +
+              '</div>' +
+              '<div class="rule-box" style="padding:24px">' +
+              parasHtml +
+              '</div>' +
+              '<h4 style="font-size:14px;font-weight:700;margin:20px 0 10px">Metin Anlama Soruları</h4>' +
+              '<div class="example-list">' +
+              qsHtml +
+              '</div>';
+          }
+
+          return (
+            '<section class="card hero-grid">' +
+            '<div class="hero-content">' +
+            '<div>' +
+            '<div class="meta-line" style="margin-bottom:10px">' +
+            '<span>5. Sınıf Türkçe Dersi Öğretim Programı</span><span>·</span><span>8 Tema</span><span>·</span>' +
+            '<span class="font-mono tabular-nums">' +
+            doneK +
+            '/' +
+            totalK +
+            ' Kazanım (%' +
+            pct +
+            ')</span>' +
+            '</div>' +
+            '<h1 class="hero-title">Müfredat ve Haftalık Ders Masası</h1>' +
+            '<p class="hero-desc" style="margin-top:10px">Tüm yılın temalarını, MEB kazanım kodlarını, akıllı tahta konu anlatımlarını ve örnek okuma metinlerini tek çalışma alanından yönetin.</p>' +
+            '</div>' +
+            '<div class="hero-footer">' +
+            '<div class="hero-stats">' +
+            '<div><div class="stat-label">Seçili Tema</div><div class="stat-val">' +
+            theme.order +
+            '. ' +
+            esc(theme.title) +
+            '</div></div>' +
+            '<div class="divider-v"></div>' +
+            '<div><div class="stat-label">Tema Süresi</div><div class="stat-val font-mono tabular-nums">' +
+            theme.hours +
+            ' Ders Saati</div></div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" data-action="open-board" data-id="' +
+            theme.id +
+            '">Tahtaya Yansıt</button>' +
+            '</div>' +
+            '</div>' +
+            '<div class="hero-visual">' +
+            renderHeroIllustration() +
+            '</div>' +
+            '</section>' +
+            '<div class="workspace-grid">' +
+            '<aside class="card sidebar">' +
+            '<div class="sidebar-header"><strong style="font-size:14px">Öğretim Temaları</strong><span class="font-mono tabular-nums" style="font-size:12px;color:var(--ink-muted)">1 – 8</span></div>' +
+            sidebarHtml +
+            '</aside>' +
+            '<section class="card detail-panel">' +
+            '<div class="detail-header">' +
+            '<div class="meta-line" style="margin-bottom:8px"><span class="font-mono tabular-nums">Tema ' +
+            theme.order +
+            '</span><span>·</span><span>' +
+            esc(theme.period) +
+            '</span><span>·</span><span class="font-mono tabular-nums">' +
+            themeDone +
+            '/' +
+            theme.kazanimlar.length +
+            ' tamamlandı</span></div>' +
+            '<h2 style="font-size:24px;font-weight:700;margin-bottom:8px">' +
+            theme.order +
+            '. ' +
+            esc(theme.title) +
+            '</h2>' +
+            '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:8px">' +
+            esc(theme.summary) +
+            '</p>' +
+            '<div style="font-size:12px;color:var(--ink-secondary)"><strong>Odak Konular: </strong>' +
+            esc(theme.keyConcepts.join(' · ')) +
+            '</div>' +
+            '<div class="seg-tabs">' +
+            '<button type="button" class="seg-tab ' +
+            (state.themeTab === 'kazanimlar' ? 'active' : '') +
+            '" data-action="set-theme-tab" data-tab="kazanimlar">Kazanımlar ve Takip</button>' +
+            '<button type="button" class="seg-tab ' +
+            (state.themeTab === 'konular' ? 'active' : '') +
+            '" data-action="set-theme-tab" data-tab="konular">Konu Anlatımı (' +
+            theme.slides.length +
+            ')</button>' +
+            '<button type="button" class="seg-tab ' +
+            (state.themeTab === 'metin' ? 'active' : '') +
+            '" data-action="set-theme-tab" data-tab="metin">Okuma Metni ve Sorular</button>' +
+            '</div>' +
+            '</div>' +
+            tabContentHtml +
+            '</section>' +
+            '</div>'
+          );
+        }
+
+        function renderSmartboard() {
+          var theme = getTheme();
+          var slides = theme.slides;
+          var idx = Math.min(state.slideIndex, slides.length - 1);
+          var sl = slides[idx];
+          var big = state.boardFontLarge;
+
+          var optionsHtml = '';
+          for (var i = 0; i < CURRICULUM.length; i++) {
+            var t = CURRICULUM[i];
+            optionsHtml +=
+              '<option value="' +
+              t.id +
+              '" ' +
+              (t.id === theme.id ? 'selected' : '') +
+              '>' +
+              t.order +
+              '. ' +
+              esc(t.title) +
+              '</option>';
+          }
+
+          var exHtml = '';
+          for (var e = 0; e < sl.examples.length; e++) {
+            var ex = sl.examples[e];
+            exHtml +=
+              '<div class="example-item">' +
+              '<div style="font-weight:600;font-size:' +
+              (big ? '20px' : '16px') +
+              '">' +
+              esc(ex.sentence) +
+              '</div>' +
+              '<div class="meta-line" style="margin-top:4px;font-size:13px"><strong style="color:var(--accent)">' +
+              esc(ex.highlight) +
+              '</strong><span>·</span><span>' +
+              esc(ex.note) +
+              '</span></div>' +
+              '</div>';
+          }
+
+          return (
+            '<div class="card" style="padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">' +
+            '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+            '<label for="board-theme-sel" style="font-size:12px;font-weight:600;color:var(--ink-secondary)">Tema:</label>' +
+            '<select id="board-theme-sel" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-subtle);font-size:14px;font-weight:500">' +
+            optionsHtml +
+            '</select>' +
+            '<span class="font-mono tabular-nums" style="font-size:12px;color:var(--ink-muted)">Slayt ' +
+            (idx + 1) +
+            ' / ' +
+            slides.length +
+            '</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button type="button" class="btn btn-secondary" data-action="toggle-board-font">' +
+            (big ? 'Yazıyı Küçült (A-)' : 'Sınıf Boyutu (A+)') +
+            '</button>' +
+            '<button type="button" class="btn btn-secondary" data-action="toggle-board-mode">' +
+            (state.boardMode ? 'Normal Görünüm' : 'Tam Ekran Tahta') +
+            '</button>' +
+            '</div>' +
+            '</div>' +
+            '<section class="card" style="padding:36px">' +
+            '<div style="padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:24px">' +
+            '<div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px">5. Sınıf Türkçe · ' +
+            theme.order +
+            '. Tema: ' +
+            esc(theme.title) +
+            '</div>' +
+            '<h1 style="font-size:' +
+            (big ? '36px' : '28px') +
+            ';font-weight:700">' +
+            esc(sl.title) +
+            '</h1>' +
+            '<p style="font-size:' +
+            (big ? '18px' : '15px') +
+            ';color:var(--ink-secondary);margin-top:6px">' +
+            esc(sl.subtitle) +
+            '</p>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px">' +
+            '<div>' +
+            '<div style="font-size:12px;font-weight:600;color:var(--ink-muted);margin-bottom:8px">Tanım</div>' +
+            '<p style="font-size:' +
+            (big ? '18px' : '15px') +
+            ';line-height:1.65">' +
+            esc(sl.definition) +
+            '</p>' +
+            '<div class="rule-box" style="margin-top:16px"><div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">Öğretmen İpucu ve Kural</div><div style="font-size:' +
+            (big ? '16px' : '14px') +
+            '">' +
+            esc(sl.rule) +
+            '</div></div>' +
+            '</div>' +
+            '<div>' +
+            '<div style="font-size:12px;font-weight:600;color:var(--ink-muted);margin-bottom:8px">Tahta Örnekleri</div>' +
+            '<div class="example-list" style="background:var(--surface-subtle)">' +
+            exHtml +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="qa-banner">' +
+            '<div>' +
+            '<div style="font-size:12px;color:#cbd5e1">Sınıf Sorusu</div>' +
+            '<div style="font-size:' +
+            (big ? '20px' : '16px') +
+            ';font-weight:500;margin-top:4px">' +
+            esc(sl.question) +
+            '</div>' +
+            (state.boardAnswer
+              ? '<div style="color:#6ee7b7;font-weight:600;margin-top:8px">Cevap: ' + esc(sl.answer) + '</div>'
+              : '') +
+            '</div>' +
+            '<button type="button" class="btn" style="background:#fff;color:var(--ink)" data-action="toggle-board-answer">' +
+            (state.boardAnswer ? 'Cevabı Gizle' : 'Cevabı Göster') +
+            '</button>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px">' +
+            '<button type="button" class="btn btn-secondary" data-action="prev-slide" ' +
+            (idx === 0 ? 'disabled' : '') +
+            '>← Önceki Slayt</button>' +
+            '<button type="button" class="btn btn-primary" data-action="next-slide" ' +
+            (idx >= slides.length - 1 ? 'disabled' : '') +
+            '>Sonraki Slayt →</button>' +
+            '</div>' +
+            '</section>'
+          );
+        }
+
+        function renderGames() {
+          if (state.activeGame === 'word') return renderWordGame();
+          if (state.activeGame === 'root') return renderRootGame();
+          if (state.activeGame === 'sentence') return renderSentenceGame();
+          if (state.activeGame === 'spelling') return renderSpellingGame();
+
+          var cards = [
+            {
+              id: 'word',
+              num: '01. Oyun',
+              meta: '6 Çift · Takım Modlu',
+              title: 'Sözcük Avı',
+              topic: 'Tema 1 ve 7 · Eş ve Zıt Anlamlı Sözcükler',
+              desc: 'Eş anlamlı ve zıt anlamlı sözcük çiftlerini tahtada eşleştirin. İsterseniz A Takımı ve B Takımı modunda sınıfça yarışın.',
+            },
+            {
+              id: 'root',
+              num: '02. Oyun',
+              meta: '8 Sözcük · Anlık Açıklamalı',
+              title: 'Kök ve Ek Atölyesi',
+              topic: 'Tema 2 · Yapım ve Çekim Ekleri',
+              desc: 'Sözcüklere gelen eklerin yeni bir anlam türetip türetmediğini inceleyerek yapım ve çekim eklerini ayırt edin.',
+            },
+            {
+              id: 'sentence',
+              num: '03. Oyun',
+              meta: '6 Cümle · Konu Filtreli',
+              title: 'Cümle Dedektifi',
+              topic: 'Tema 1 ve 3 · Gerçek-Mecaz, Öznel-Nesnel, Neden-Amaç',
+              desc: 'Örnek cümleleri akıllı tahtada büyüterek sınıfça analiz edin ve anlam ilişkilerini hızlıca sınıflandırın.',
+            },
+            {
+              id: 'spelling',
+              num: '04. Oyun',
+              meta: '8 Görev · Karma Tur',
+              title: 'Yazım ve Noktalama Ustası',
+              topic: 'Tema 4, 5 ve 8 · Yazım Kuralları ve Noktalama',
+              desc: 'Cümle içindeki yazım hatasını sözcüğe tıklayarak yakalayın veya boş bırakılan yere doğru noktalama işaretini yerleştirin.',
+            },
+          ];
+
+          var cardsHtml = '';
+          for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            cardsHtml +=
+              '<article class="card game-card">' +
+              '<div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted);margin-bottom:10px"><strong class="font-mono tabular-nums" style="color:var(--ink)">' +
+              c.num +
+              '</strong><span>' +
+              c.meta +
+              '</span></div>' +
+              '<h2 style="font-size:24px;font-weight:700">' +
+              c.title +
+              '</h2>' +
+              '<div style="font-size:12px;font-weight:600;color:var(--accent);margin:4px 0 12px">' +
+              c.topic +
+              '</div>' +
+              '<p style="font-size:14px;color:var(--ink-secondary)">' +
+              c.desc +
+              '</p>' +
+              '</div>' +
+              '<div style="padding-top:16px;border-top:1px solid var(--surface-muted);display:flex;justify-content:flex-end">' +
+              '<button type="button" class="btn btn-primary" data-action="launch-game" data-game="' +
+              c.id +
+              '">Oyunu Aç →</button>' +
+              '</div>' +
+              '</article>';
+          }
+
+          return (
+            '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">' +
+            '<div><div style="font-size:12px;color:var(--ink-muted);margin-bottom:4px">5. Sınıf Türkçe · Etkileşimli Ders İçi Etkinlikler</div><h1 style="font-size:28px;font-weight:700">Sınıf Oyunları</h1><p style="font-size:14px;color:var(--ink-secondary);margin-top:6px">Ders sonlarında konuyu pekiştirmek veya akıllı tahtada kısa sınıf yarışmaları düzenlemek için dört sade Türkçe oyunu.</p></div>' +
+            '<button type="button" class="btn btn-outline" data-action="toggle-sound">' +
+            (state.soundEnabled ? 'Oyun Sesleri Açık' : 'Oyun Sesleri Kapalı') +
+            '</button>' +
+            '</div>' +
+            '<div class="games-grid">' +
+            cardsHtml +
+            '</div>'
+          );
+        }
+
+        function gameHeader(title) {
+          return (
+            '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:24px">' +
+            '<button type="button" class="btn btn-outline" data-action="exit-game">← Tüm Oyunlara Dön</button>' +
+            '<strong style="font-size:14px">' +
+            title +
+            '</strong>' +
+            '</div>'
+          );
+        }
+
+        function renderWordGame() {
+          var g = state.wordGame;
+          var body = '';
+          if (g.phase === 'TITLE') {
+            body =
+              '<div style="max-width:600px;margin:0 auto;text-align:center;padding:24px 0">' +
+              '<h2 style="font-size:26px;font-weight:700;margin-bottom:8px">Sözcük Avı</h2>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:20px">Tahtadaki 6 sözcüğü doğru eş anlamlısı veya zıt anlamlısı ile eşleştirin.</p>' +
+              '<div class="rule-box" style="text-align:left;padding:20px;margin-bottom:20px">' +
+              '<div style="font-size:12px;font-weight:700;margin-bottom:8px">Konu Seçimi</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">' +
+              ['es:Eş Anlamlılar', 'zit:Zıt Anlamlılar', 'karisik:Karışık']
+                .map(function (item) {
+                  var p = item.split(':');
+                  return (
+                    '<button type="button" class="btn ' +
+                    (g.deck === p[0] ? 'btn-dark' : 'btn-outline') +
+                    '" data-action="wg-deck" data-val="' +
+                    p[0] +
+                    '">' +
+                    p[1] +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</div>' +
+              '<div style="font-size:12px;font-weight:700;margin-bottom:8px">Oyun Modu</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">' +
+              '<button type="button" class="btn ' +
+              (!g.teamMode ? 'btn-dark' : 'btn-outline') +
+              '" data-action="wg-team" data-val="0">Bireysel / Sınıfça</button>' +
+              '<button type="button" class="btn ' +
+              (g.teamMode ? 'btn-dark' : 'btn-outline') +
+              '" data-action="wg-team" data-val="1">A Takımı vs B Takımı</button>' +
+              '</div></div>' +
+              '<button type="button" class="btn btn-primary" style="padding:12px 28px;font-size:15px" data-action="wg-start">Oyunu Başlat</button>' +
+              '</div>';
+          } else if (g.phase === 'PLAYING') {
+            var leftHtml = '';
+            var rightHtml = '';
+            for (var i = 0; i < g.pairs.length; i++) {
+              var pr = g.pairs[i];
+              var isM = g.matched.indexOf(pr.id) !== -1;
+              var isS = g.selLeft === pr.id;
+              var isW = g.wrongPair && g.wrongPair.l === pr.id;
+              var cls = 'choice-btn' + (isM ? ' correct' : isW ? ' wrong' : isS ? ' selected' : '');
+              leftHtml +=
+                '<button type="button" class="' +
+                cls +
+                '" ' +
+                (isM ? 'disabled' : '') +
+                ' data-action="wg-left" data-id="' +
+                pr.id +
+                '"><span>' +
+                esc(pr.left) +
+                '</span><span style="font-size:12px;font-weight:500;opacity:0.8">' +
+                (isM ? 'Eşleşti' : pr.cat === 'es' ? 'Eş anlamını bul' : 'Zıt anlamını bul') +
+                '</span></button>';
+            }
+            for (var j = 0; j < g.rightList.length; j++) {
+              var rw = g.rightList[j];
+              var isRM = g.matched.indexOf(rw.id) !== -1;
+              var isRW = g.wrongPair && g.wrongPair.r === rw.id;
+              var rcls =
+                'choice-btn' +
+                (isRM ? ' correct' : isRW ? ' wrong' : !g.selLeft ? ' muted' : '');
+              rightHtml +=
+                '<button type="button" class="' +
+                rcls +
+                '" ' +
+                (isRM || !g.selLeft ? 'disabled' : '') +
+                ' data-action="wg-right" data-id="' +
+                rw.id +
+                '"><span>' +
+                esc(rw.right) +
+                '</span>' +
+                (isRM ? '<span>✓</span>' : '') +
+                '</button>';
+            }
+
+            body =
+              '<div class="rule-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
+              '<div>Eşleşme: <strong class="font-mono tabular-nums">' +
+              g.matched.length +
+              '/' +
+              g.pairs.length +
+              '</strong> · Deneme: <strong class="font-mono tabular-nums">' +
+              g.attempts +
+              '</strong></div>' +
+              (g.teamMode
+                ? '<div style="display:flex;gap:10px"><span class="btn ' +
+                  (g.turn === 'A' ? 'btn-primary' : 'btn-outline') +
+                  '">A Takımı: ' +
+                  g.scores.A +
+                  '</span><span class="btn ' +
+                  (g.turn === 'B' ? 'btn-primary' : 'btn-outline') +
+                  '">B Takımı: ' +
+                  g.scores.B +
+                  '</span></div>'
+                : '') +
+              '</div>' +
+              '<div style="text-align:center;font-size:14px;font-weight:500;color:var(--ink-secondary);margin:14px 0 20px">' +
+              esc(g.msg) +
+              '</div>' +
+              '<div class="match-grid">' +
+              '<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:600;color:var(--ink-muted);text-align:center">1. Sözcük</div>' +
+              leftHtml +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:600;color:var(--ink-muted);text-align:center">Karşılığı</div>' +
+              rightHtml +
+              '</div></div>';
+          } else {
+            body =
+              '<div style="text-align:center;padding:32px 0;max-width:480px;margin:0 auto">' +
+              '<h3 style="font-size:26px;font-weight:700;margin-bottom:8px">Tebrikler, Tur Tamamlandı!</h3>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:16px">6 sözcük çiftinin tamamı <strong class="font-mono tabular-nums">' +
+              g.attempts +
+              '</strong> denemede eşleştirildi.</p>' +
+              (g.teamMode
+                ? '<p style="font-size:16px;font-weight:600;margin-bottom:16px">A Takımı: ' +
+                  g.scores.A +
+                  ' · B Takımı: ' +
+                  g.scores.B +
+                  '</p>'
+                : '') +
+              '<div style="display:flex;justify-content:center;gap:12px">' +
+              '<button type="button" class="btn btn-primary" data-action="wg-start">Tekrar Oyna</button>' +
+              '<button type="button" class="btn btn-secondary" data-action="wg-menu">Ayarları Değiştir</button>' +
+              '</div></div>';
+          }
+          return '<div class="card" style="padding:28px">' + gameHeader('Sözcük Avı · Eş ve Zıt Anlam') + body + '</div>';
+        }
+
+        function renderRootGame() {
+          var g = state.rootGame;
+          var body = '';
+          if (g.phase === 'TITLE') {
+            body =
+              '<div style="max-width:520px;margin:0 auto;text-align:center;padding:28px 0">' +
+              '<h2 style="font-size:26px;font-weight:700;margin-bottom:8px">Kök ve Ek Atölyesi</h2>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:24px">Her turda 8 sözcüğün kök ve ek ayrımını inceleyin; ekin <strong>Yapım Eki</strong> mi yoksa <strong>Çekim Eki</strong> mi olduğunu seçin.</p>' +
+              '<button type="button" class="btn btn-primary" style="padding:12px 28px;font-size:15px" data-action="rg-start">Atölyeyi Başlat</button></div>';
+          } else if (g.phase === 'PLAYING') {
+            var cur = g.list[g.idx];
+            var opts = ['Yapım Eki', 'Çekim Eki'];
+            var btns = opts
+              .map(function (opt) {
+                var cls = 'choice-btn';
+                if (g.chosen) {
+                  if (opt === cur.type) cls += ' correct';
+                  else if (g.chosen === opt) cls += ' wrong';
+                  else cls += ' muted';
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" style="justify-content:center" ' +
+                  (g.chosen ? 'disabled' : '') +
+                  ' data-action="rg-ans" data-val="' +
+                  opt +
+                  '">' +
+                  opt +
+                  '</button>'
+                );
+              })
+              .join('');
+            body =
+              '<div style="max-width:680px;margin:0 auto">' +
+              '<div class="rule-box" style="display:flex;justify-content:space-between"><span>Soru <strong class="font-mono tabular-nums">' +
+              (g.idx + 1) +
+              '/' +
+              g.list.length +
+              '</strong></span><span>Doğru: <strong class="font-mono tabular-nums">' +
+              g.score +
+              '</strong></span></div>' +
+              '<div class="rule-box" style="padding:32px;text-align:center;margin:20px 0">' +
+              '<div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px">Bu sözcükteki ek hangi türdedir?</div>' +
+              '<div class="font-display" style="font-size:38px;font-weight:700;margin-bottom:16px">' +
+              esc(cur.word) +
+              '</div>' +
+              '<div style="display:inline-flex;align-items:center;gap:10px;font-size:17px">' +
+              '<span style="background:#fff;border:1px solid var(--border);padding:8px 16px;border-radius:8px">Kök: <strong>' +
+              esc(cur.root) +
+              '</strong></span><span>+</span><span style="background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);padding:8px 16px;border-radius:8px;font-weight:700">Ek: ' +
+              esc(cur.suffix) +
+              '</span></div></div>' +
+              '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">' +
+              btns +
+              '</div>' +
+              (g.chosen
+                ? '<div class="rule-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px"><div><strong style="color:' +
+                  (g.chosen === cur.type ? 'var(--success)' : 'var(--danger)') +
+                  '">' +
+                  (g.chosen === cur.type ? 'Doğru Yanıt' : 'Yanlış — Doğrusu: ' + cur.type) +
+                  '</strong><div style="font-size:14px;color:var(--ink-secondary);margin-top:4px">' +
+                  esc(cur.exp) +
+                  '</div></div><button type="button" class="btn btn-primary" data-action="rg-next">' +
+                  (g.idx + 1 >= g.list.length ? 'Sonucu Gör' : 'Sonraki Sözcük →') +
+                  '</button></div>'
+                : '') +
+              '</div>';
+          } else {
+            body =
+              '<div style="text-align:center;padding:32px 0">' +
+              '<h3 style="font-size:26px;font-weight:700;margin-bottom:8px">Atölye Tamamlandı</h3>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:20px">' +
+              g.list.length +
+              ' sözcükten <strong class="font-mono tabular-nums">' +
+              g.score +
+              '</strong> tanesini doğru ayırdınız.</p>' +
+              '<button type="button" class="btn btn-primary" data-action="rg-start">Tekrar Oyna</button></div>';
+          }
+          return '<div class="card" style="padding:28px">' + gameHeader('Kök ve Ek Atölyesi') + body + '</div>';
+        }
+
+        function renderSentenceGame() {
+          var g = state.sentGame;
+          var body = '';
+          if (g.phase === 'TITLE') {
+            body =
+              '<div style="max-width:620px;margin:0 auto;text-align:center;padding:24px 0">' +
+              '<h2 style="font-size:26px;font-weight:700;margin-bottom:8px">Cümle Dedektifi</h2>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:20px">Cümleleri inceleyin; gerçek-mecaz anlam, öznel-nesnel yargı ve neden-amaç ilişkilerini tespit edin.</p>' +
+              '<div class="rule-box" style="text-align:left;padding:20px;margin-bottom:20px">' +
+              '<div style="font-size:12px;font-weight:700;margin-bottom:8px">Soru Başlığı</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">' +
+              ['all:Tüm Konular', 'gercek_mecaz:Gerçek / Mecaz', 'oznel_nesnel:Öznel / Nesnel', 'neden_amac:Neden / Amaç']
+                .map(function (it) {
+                  var p = it.split(':');
+                  return (
+                    '<button type="button" class="btn ' +
+                    (g.filter === p[0] ? 'btn-dark' : 'btn-outline') +
+                    '" data-action="sg-filter" data-val="' +
+                    p[0] +
+                    '">' +
+                    p[1] +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</div></div>' +
+              '<button type="button" class="btn btn-primary" style="padding:12px 28px;font-size:15px" data-action="sg-start">Soruşturmayı Başlat</button></div>';
+          } else if (g.phase === 'PLAYING') {
+            var cur = g.list[g.idx];
+            var btns = cur.opts
+              .map(function (opt) {
+                var cls = 'choice-btn';
+                if (g.chosen) {
+                  if (opt === cur.ans) cls += ' correct';
+                  else if (g.chosen === opt) cls += ' wrong';
+                  else cls += ' muted';
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" style="justify-content:center" ' +
+                  (g.chosen ? 'disabled' : '') +
+                  ' data-action="sg-ans" data-val="' +
+                  esc(opt) +
+                  '">' +
+                  esc(opt) +
+                  '</button>'
+                );
+              })
+              .join('');
+            body =
+              '<div style="max-width:740px;margin:0 auto">' +
+              '<div class="rule-box" style="display:flex;justify-content:space-between"><span>Cümle <strong class="font-mono tabular-nums">' +
+              (g.idx + 1) +
+              '/' +
+              g.list.length +
+              '</strong></span><span>Doğru: <strong class="font-mono tabular-nums">' +
+              g.score +
+              '</strong></span></div>' +
+              '<div class="rule-box" style="padding:32px;text-align:center;margin:20px 0">' +
+              '<div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px">' +
+              (cur.cat === 'gercek_mecaz'
+                ? 'Vurgulanan sözcük ("' + esc(cur.word) + '") hangi anlamda kullanılmıştır?'
+                : cur.cat === 'oznel_nesnel'
+                ? 'Bu cümle öznel mi yoksa nesnel yargı mı bildirir?'
+                : 'Bu cümledeki anlam ilişkisi hangisidir?') +
+              '</div>' +
+              '<div class="font-display" style="font-size:26px;font-weight:600">“' +
+              esc(cur.sentence) +
+              '”</div></div>' +
+              '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">' +
+              btns +
+              '</div>' +
+              (g.chosen
+                ? '<div class="rule-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px"><div><strong style="color:' +
+                  (g.chosen === cur.ans ? 'var(--success)' : 'var(--danger)') +
+                  '">' +
+                  (g.chosen === cur.ans ? 'Doğru Tespit!' : 'Yanlış — Doğrusu: ' + cur.ans) +
+                  '</strong><div style="font-size:14px;color:var(--ink-secondary);margin-top:4px">' +
+                  esc(cur.exp) +
+                  '</div></div><button type="button" class="btn btn-primary" data-action="sg-next">' +
+                  (g.idx + 1 >= g.list.length ? 'Sonucu Gör' : 'Sonraki Cümle →') +
+                  '</button></div>'
+                : '') +
+              '</div>';
+          } else {
+            body =
+              '<div style="text-align:center;padding:32px 0">' +
+              '<h3 style="font-size:26px;font-weight:700;margin-bottom:8px">Tur Tamamlandı</h3>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:20px">' +
+              g.list.length +
+              ' cümleden <strong class="font-mono tabular-nums">' +
+              g.score +
+              '</strong> tanesini doğru çözümlediniz.</p>' +
+              '<button type="button" class="btn btn-primary" data-action="sg-start">Tekrar Oyna</button></div>';
+          }
+          return '<div class="card" style="padding:28px">' + gameHeader('Cümle Dedektifi') + body + '</div>';
+        }
+
+        function renderSpellingGame() {
+          var g = state.spellGame;
+          var body = '';
+          if (g.phase === 'TITLE') {
+            body =
+              '<div style="max-width:520px;margin:0 auto;text-align:center;padding:28px 0">' +
+              '<h2 style="font-size:26px;font-weight:700;margin-bottom:8px">Yazım ve Noktalama Ustası</h2>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:24px">Cümlelerdeki yazım yanlışlarını sözcüklere tıklayarak yakalayın ve boş bırakılan yerlere uygun noktalama işaretini yerleştirin.</p>' +
+              '<button type="button" class="btn btn-primary" style="padding:12px 28px;font-size:15px" data-action="sp-start">Oyunu Başlat</button></div>';
+          } else if (g.phase === 'PLAYING') {
+            var cur = g.list[g.idx];
+            var interactive = '';
+            if (cur.mode === 'yazim') {
+              interactive =
+                '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px">' +
+                cur.tokens
+                  .map(function (tok, tIdx) {
+                    var cls = 'token-btn';
+                    var label = esc(tok);
+                    if (g.ans) {
+                      if (tIdx === cur.wrongIdx) {
+                        cls += ' correct';
+                        label =
+                          '<span style="text-decoration:line-through;opacity:0.6;margin-right:6px">' +
+                          esc(tok) +
+                          '</span><strong>' +
+                          esc(cur.corrected) +
+                          '</strong>';
+                      } else if (g.ans.idx === tIdx && !g.ans.ok) {
+                        cls += ' wrong';
+                      }
+                    }
+                    return (
+                      '<button type="button" class="' +
+                      cls +
+                      '" ' +
+                      (g.ans ? 'disabled' : '') +
+                      ' data-action="sp-token" data-idx="' +
+                      tIdx +
+                      '">' +
+                      label +
+                      '</button>'
+                    );
+                  })
+                  .join('') +
+                '</div>';
+            } else {
+              var shownSentence = cur.sentence.replace(
+                '___',
+                g.ans ? ' [ ' + cur.correct + ' ] ' : ' [ ? ] '
+              );
+              interactive =
+                '<div class="font-display" style="font-size:24px;font-weight:600;margin:16px 0">' +
+                esc(shownSentence) +
+                '</div><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">' +
+                cur.opts
+                  .map(function (mk) {
+                    var cls = 'token-btn font-mono';
+                    if (g.ans) {
+                      if (mk === cur.correct) cls += ' correct';
+                      else if (g.ans.mark === mk) cls += ' wrong';
+                    }
+                    return (
+                      '<button type="button" class="' +
+                      cls +
+                      '" style="width:60px;height:60px;font-size:22px;font-weight:700" ' +
+                      (g.ans ? 'disabled' : '') +
+                      ' data-action="sp-mark" data-val="' +
+                      esc(mk) +
+                      '">' +
+                      esc(mk) +
+                      '</button>'
+                    );
+                  })
+                  .join('') +
+                '</div>';
+            }
+
+            body =
+              '<div style="max-width:740px;margin:0 auto">' +
+              '<div class="rule-box" style="display:flex;justify-content:space-between"><span>Görev <strong class="font-mono tabular-nums">' +
+              (g.idx + 1) +
+              '/' +
+              g.list.length +
+              '</strong></span><span>Doğru: <strong class="font-mono tabular-nums">' +
+              g.score +
+              '</strong></span></div>' +
+              '<div class="rule-box" style="padding:28px;text-align:center;margin:20px 0">' +
+              '<div style="font-size:14px;font-weight:600;color:var(--ink-secondary)">' +
+              esc(cur.prompt) +
+              '</div>' +
+              interactive +
+              '</div>' +
+              (g.ans
+                ? '<div class="rule-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><strong style="color:' +
+                  (g.ans.ok ? 'var(--success)' : 'var(--danger)') +
+                  '">' +
+                  (g.ans.ok ? 'Harika, Doğru!' : 'Tekrar İnceleyelim') +
+                  '</strong><div style="font-size:14px;color:var(--ink-secondary);margin-top:4px">' +
+                  esc(cur.exp) +
+                  '</div></div><button type="button" class="btn btn-primary" data-action="sp-next">' +
+                  (g.idx + 1 >= g.list.length ? 'Sonucu Gör' : 'Sonraki Görev →') +
+                  '</button></div>'
+                : '') +
+              '</div>';
+          } else {
+            body =
+              '<div style="text-align:center;padding:32px 0">' +
+              '<h3 style="font-size:26px;font-weight:700;margin-bottom:8px">Görevler Tamamlandı</h3>' +
+              '<p style="font-size:14px;color:var(--ink-secondary);margin-bottom:20px">' +
+              g.list.length +
+              ' görevden <strong class="font-mono tabular-nums">' +
+              g.score +
+              '</strong> tanesini doğru tamamladınız.</p>' +
+              '<button type="button" class="btn btn-primary" data-action="sp-start">Tekrar Oyna</button></div>';
+          }
+          return '<div class="card" style="padding:28px">' + gameHeader('Yazım ve Noktalama Ustası') + body + '</div>';
+        }
+
+        function renderTools() {
+          var teamsHtml = '';
+          for (var i = 0; i < state.teams.length; i++) {
+            var tm = state.teams[i];
+            teamsHtml +=
+              '<div class="team-box">' +
+              '<input type="text" class="team-input" data-team-name="' +
+              tm.id +
+              '" value="' +
+              esc(tm.name) +
+              '" />' +
+              '<div class="font-mono tabular-nums" style="font-size:38px;font-weight:700">' +
+              tm.score +
+              '</div>' +
+              '<div style="display:flex;gap:6px;width:100%">' +
+              '<button type="button" class="btn btn-outline" style="flex:1;padding:8px" data-action="team-score" data-id="' +
+              tm.id +
+              '" data-delta="-1">-1</button>' +
+              '<button type="button" class="btn btn-outline" style="flex:1;padding:8px" data-action="team-score" data-id="' +
+              tm.id +
+              '" data-delta="1">+1</button>' +
+              '<button type="button" class="btn btn-primary" style="padding:8px 12px" data-action="team-score" data-id="' +
+              tm.id +
+              '" data-delta="5">+5</button>' +
+              '</div></div>';
+          }
+
+          var rosterCount = state.studentText
+            .split('\n')
+            .filter(function (s) {
+              return s.trim().length > 0;
+            }).length;
+
+          return (
+            '<div style="margin-bottom:24px"><h1 style="font-size:28px;font-weight:700">Sınıf Yönetimi ve Ders Araçları</h1><p style="font-size:14px;color:var(--ink-secondary);margin-top:4px">Etkinlik süresi takibi, grup puanlaması ve adil söz hakkı seçimi için günlük öğretmen araçları.</p></div>' +
+            '<div class="tools-grid">' +
+            '<section class="card col-5" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">' +
+            '<div><h2 style="font-size:20px;font-weight:700">Etkinlik Sayacı</h2><p style="font-size:12px;color:var(--ink-muted)">Süre dolduğunda sesli uyarı verir.</p></div>' +
+            '<div class="rule-box" style="text-align:center;padding:24px">' +
+            '<div id="timer-display" class="font-mono tabular-nums" style="font-size:48px;font-weight:700;color:' +
+            (state.timerSec === 0 ? 'var(--danger)' : 'var(--ink)') +
+            '">' +
+            formatTime(state.timerSec) +
+            '</div>' +
+            '<div id="timer-status" style="font-size:12px;color:var(--ink-muted);margin-top:4px">' +
+            (state.timerSec === 0 ? 'Süre Doldu' : state.timerRunning ? 'Sayaç Çalışıyor' : 'Hazır') +
+            '</div></div>' +
+            '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' +
+            [60, 180, 300, 600, 2400]
+              .map(function (s) {
+                return (
+                  '<button type="button" class="btn btn-secondary" style="padding:6px 12px;font-size:12px" data-action="timer-preset" data-sec="' +
+                  s +
+                  '">' +
+                  s / 60 +
+                  ' dk</button>'
+                );
+              })
+              .join('') +
+            '</div>' +
+            '<div style="display:flex;gap:10px">' +
+            '<button type="button" class="btn btn-primary" style="flex:1" data-action="timer-toggle" ' +
+            (state.timerSec === 0 ? 'disabled' : '') +
+            '>' +
+            (state.timerRunning ? 'Duraklat' : 'Başlat') +
+            '</button>' +
+            '<button type="button" class="btn btn-secondary" data-action="timer-reset">Sıfırla</button>' +
+            '</div></div></section>' +
+            '<section class="card col-7" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h2 style="font-size:20px;font-weight:700">Grup Puan Tahtası</h2><p style="font-size:12px;color:var(--ink-muted)">Sınıf içi yarışmalarda grup puanlarını izleyin.</p></div><button type="button" class="btn btn-secondary" data-action="team-reset">Puanları Sıfırla</button></div>' +
+            '<div class="team-grid">' +
+            teamsHtml +
+            '</div></section>' +
+            '<section class="card col-6" style="padding:24px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px"><div><h2 style="font-size:20px;font-weight:700">Söz Hakkı Seçici</h2><p style="font-size:12px;color:var(--ink-muted)">Herkes söz alana kadar tekrar seçmez (' +
+            rosterCount +
+            ' öğrenci).</p></div><button type="button" class="btn btn-primary" data-action="pick-student">Öğrenci Seç</button></div>' +
+            '<div class="rule-box" style="text-align:center;padding:20px;margin-bottom:16px"><div style="font-size:12px;color:var(--ink-muted)">Sıradaki Öğrenci</div><div class="font-display" style="font-size:24px;font-weight:700;margin-top:4px">' +
+            esc(state.pickedStudent || 'Henüz seçim yapılmadı') +
+            '</div></div>' +
+            '<label for="student-roster" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Sınıf Listesi (Her satıra bir isim)</label>' +
+            '<textarea id="student-roster" rows="5" class="textarea-box">' +
+            esc(state.studentText) +
+            '</textarea></section>' +
+            '<section class="card col-6" style="padding:24px;display:flex;flex-direction:column;gap:12px">' +
+            '<div><h2 style="font-size:20px;font-weight:700">Hızlı Sınıf Notları ve Ödevler</h2><p style="font-size:12px;color:var(--ink-muted)">Ders sonunda tahtaya yansıtılacak ödev ve hatırlatmalar.</p></div>' +
+            '<textarea id="scratchpad-box" rows="9" class="textarea-box" style="flex:1;font-size:15px" placeholder="Örn: Haftaya Pazartesiye kadar çalışma kitabından 42-45. sayfalar yapılacak...">' +
+            esc(state.scratchpad) +
+            '</textarea></section>' +
+            '</div>'
+          );
+        }
+
+        function render() {
+          var navItems = [
+            { id: 'curriculum', label: 'Müfredat' },
+            { id: 'smartboard', label: 'Tahta Sunumu' },
+            { id: 'games', label: 'Sınıf Oyunları' },
+            { id: 'tools', label: 'Sınıf Araçları' },
+          ];
+
+          var headerHtml = '';
+          if (!state.boardMode) {
+            headerHtml =
+              '<header class="topbar">' +
+              '<div class="topbar-inner">' +
+              '<button type="button" class="brand-btn" data-action="go" data-sec="curriculum">Türkçe Masası</button>' +
+              '<nav class="nav-links" aria-label="Ana Bölümler">' +
+              navItems
+                .map(function (it) {
+                  return (
+                    '<button type="button" class="nav-link ' +
+                    (state.section === it.id ? 'active' : '') +
+                    '" data-action="go" data-sec="' +
+                    it.id +
+                    '">' +
+                    it.label +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</nav>' +
+              '<button type="button" class="btn btn-dark" data-action="toggle-board-mode">Tahta Modu</button>' +
+              '</div>' +
+              '<div class="mobile-nav">' +
+              navItems
+                .map(function (it) {
+                  return (
+                    '<button type="button" class="nav-link ' +
+                    (state.section === it.id ? 'active' : '') +
+                    '" data-action="go" data-sec="' +
+                    it.id +
+                    '">' +
+                    it.label +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</div></header>';
+          } else {
+            headerHtml =
+              '<div class="board-bar">' +
+              '<div class="board-bar-left"><span class="board-bar-label">Akıllı Tahta Odak Modu</span>' +
+              navItems
+                .map(function (it) {
+                  return (
+                    '<button type="button" class="board-nav-btn ' +
+                    (state.section === it.id ? 'active' : '') +
+                    '" data-action="go" data-sec="' +
+                    it.id +
+                    '">' +
+                    it.label +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</div>' +
+              '<button type="button" class="btn" style="background:#fff;color:var(--ink);padding:6px 12px;font-size:12px" data-action="toggle-board-mode">Tahta Modundan Çık (ESC)</button>' +
+              '</div>';
+          }
+
+          var bodyHtml = '';
+          if (state.section === 'curriculum') bodyHtml = renderCurriculum();
+          else if (state.section === 'smartboard') bodyHtml = renderSmartboard();
+          else if (state.section === 'games') bodyHtml = renderGames();
+          else bodyHtml = renderTools();
+
+          var footerHtml = !state.boardMode
+            ? '<footer class="site-footer"><div class="site-footer-inner"><span>Türkçe Masası · 5. Sınıf Türkçe Öğretmen Çalışma Alanı</span><span>İlerleme ve ders notları bu cihazda saklanır</span></div></footer>'
+            : '';
+
+          document.getElementById('app').innerHTML =
+            headerHtml + '<main class="main-container">' + bodyHtml + '</main>' + footerHtml;
+        }
+
+        /* =========================================================
+           6. OLAY YÖNETİMİ
+           ========================================================= */
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var act = btn.getAttribute('data-action');
+
+          if (act === 'go') {
+            state.section = btn.getAttribute('data-sec');
+            render();
+          } else if (act === 'toggle-board-mode') {
+            state.boardMode = !state.boardMode;
+            render();
+          } else if (act === 'select-theme') {
+            state.selectedThemeId = btn.getAttribute('data-id');
+            state.slideIndex = 0;
+            state.boardAnswer = false;
+            render();
+          } else if (act === 'set-theme-tab') {
+            state.themeTab = btn.getAttribute('data-tab');
+            render();
+          } else if (act === 'toggle-kazanim') {
+            var code = btn.getAttribute('data-code');
+            state.completed[code] = !state.completed[code];
+            saveJSON('turkce5_kazanimlar', state.completed);
+            render();
+          } else if (act === 'toggle-reveal') {
+            var k = btn.getAttribute('data-key');
+            state.revealed[k] = !state.revealed[k];
+            render();
+          } else if (act === 'toggle-large-text') {
+            state.largeText = !state.largeText;
+            render();
+          } else if (act === 'open-board') {
+            state.selectedThemeId = btn.getAttribute('data-id');
+            state.slideIndex = 0;
+            state.boardAnswer = false;
+            state.section = 'smartboard';
+            render();
+          } else if (act === 'toggle-board-font') {
+            state.boardFontLarge = !state.boardFontLarge;
+            render();
+          } else if (act === 'toggle-board-answer') {
+            state.boardAnswer = !state.boardAnswer;
+            render();
+          } else if (act === 'prev-slide') {
+            state.slideIndex = Math.max(0, state.slideIndex - 1);
+            state.boardAnswer = false;
+            render();
+          } else if (act === 'next-slide') {
+            var sls = getTheme().slides;
+            state.slideIndex = Math.min(sls.length - 1, state.slideIndex + 1);
+            state.boardAnswer = false;
+            render();
+          } else if (act === 'toggle-sound') {
+            state.soundEnabled = !state.soundEnabled;
+            saveJSON('turkce5_sound', state.soundEnabled);
+            render();
+          } else if (act === 'launch-game') {
+            state.activeGame = btn.getAttribute('data-game');
+            render();
+          } else if (act === 'exit-game') {
+            state.activeGame = null;
+            render();
+          }
+          // Sözcük Avı
+          else if (act === 'wg-deck') {
+            state.wordGame.deck = btn.getAttribute('data-val');
+            render();
+          } else if (act === 'wg-team') {
+            state.wordGame.teamMode = btn.getAttribute('data-val') === '1';
+            render();
+          } else if (act === 'wg-menu') {
+            state.wordGame.phase = 'TITLE';
+            render();
+          } else if (act === 'wg-start') {
+            var pool =
+              state.wordGame.deck === 'karisik'
+                ? WORD_PAIRS
+                : WORD_PAIRS.filter(function (p) {
+                    return p.cat === state.wordGame.deck;
+                  });
+            var chosen = shuffle(pool).slice(0, 6);
+            state.wordGame.pairs = chosen;
+            state.wordGame.rightList = shuffle(chosen);
+            state.wordGame.selLeft = null;
+            state.wordGame.matched = [];
+            state.wordGame.wrongPair = null;
+            state.wordGame.attempts = 0;
+            state.wordGame.turn = 'A';
+            state.wordGame.scores = { A: 0, B: 0 };
+            state.wordGame.msg = 'Soldan bir sözcük seçin, ardından sağdan karşılığını tıklayın.';
+            state.wordGame.phase = 'PLAYING';
+            playTone('click');
+            render();
+          } else if (act === 'wg-left') {
+            state.wordGame.selLeft = btn.getAttribute('data-id');
+            playTone('click');
+            render();
+          } else if (act === 'wg-right') {
+            var g = state.wordGame;
+            var rId = btn.getAttribute('data-id');
+            if (!g.selLeft || g.wrongPair) return;
+            g.attempts += 1;
+            if (g.selLeft === rId) {
+              g.matched.push(rId);
+              if (g.teamMode) g.scores[g.turn] += 10;
+              var pr = g.pairs.filter(function (x) {
+                return x.id === rId;
+              })[0];
+              g.msg = 'Doğru eşleşme: ' + pr.left + ' ↔ ' + pr.right;
+              g.selLeft = null;
+              playTone('correct');
+              if (g.matched.length === g.pairs.length) {
+                playTone('win');
+                g.phase = 'SUMMARY';
+              } else if (g.teamMode) {
+                g.turn = g.turn === 'A' ? 'B' : 'A';
+              }
+              render();
+            } else {
+              playTone('wrong');
+              g.wrongPair = { l: g.selLeft, r: rId };
+              g.msg = 'Eşleşmedi! Anlam ilişkisini tekrar düşünelim.';
+              render();
+              setTimeout(function () {
+                g.wrongPair = null;
+                g.selLeft = null;
+                if (g.teamMode) g.turn = g.turn === 'A' ? 'B' : 'A';
+                render();
+              }, 600);
+            }
+          }
+          // Kök ve Ek
+          else if (act === 'rg-start') {
+            state.rootGame = {
+              phase: 'PLAYING',
+              list: shuffle(ROOT_QUESTIONS).slice(0, 8),
+              idx: 0,
+              chosen: null,
+              score: 0,
+            };
+            playTone('click');
+            render();
+          } else if (act === 'rg-ans') {
+            var rg = state.rootGame;
+            rg.chosen = btn.getAttribute('data-val');
+            if (rg.chosen === rg.list[rg.idx].type) {
+              rg.score += 1;
+              playTone('correct');
+            } else {
+              playTone('wrong');
+            }
+            render();
+          } else if (act === 'rg-next') {
+            var rg2 = state.rootGame;
+            if (rg2.idx + 1 >= rg2.list.length) {
+              playTone('win');
+              rg2.phase = 'SUMMARY';
+            } else {
+              rg2.idx += 1;
+              rg2.chosen = null;
+            }
+            render();
+          }
+          // Cümle Dedektifi
+          else if (act === 'sg-filter') {
+            state.sentGame.filter = btn.getAttribute('data-val');
+            render();
+          } else if (act === 'sg-start') {
+            var sp =
+              state.sentGame.filter === 'all'
+                ? SENTENCE_ITEMS
+                : SENTENCE_ITEMS.filter(function (x) {
+                    return x.cat === state.sentGame.filter;
+                  });
+            state.sentGame.phase = 'PLAYING';
+            state.sentGame.list = shuffle(sp).slice(0, 6);
+            state.sentGame.idx = 0;
+            state.sentGame.chosen = null;
+            state.sentGame.score = 0;
+            playTone('click');
+            render();
+          } else if (act === 'sg-ans') {
+            var sg = state.sentGame;
+            sg.chosen = btn.getAttribute('data-val');
+            if (sg.chosen === sg.list[sg.idx].ans) {
+              sg.score += 1;
+              playTone('correct');
+            } else {
+              playTone('wrong');
+            }
+            render();
+          } else if (act === 'sg-next') {
+            var sg2 = state.sentGame;
+            if (sg2.idx + 1 >= sg2.list.length) {
+              playTone('win');
+              sg2.phase = 'SUMMARY';
+            } else {
+              sg2.idx += 1;
+              sg2.chosen = null;
+            }
+            render();
+          }
+          // Yazım ve Noktalama
+          else if (act === 'sp-start') {
+            state.spellGame = {
+              phase: 'PLAYING',
+              list: shuffle(SPELLING_ITEMS).slice(0, 8),
+              idx: 0,
+              ans: null,
+              score: 0,
+            };
+            playTone('click');
+            render();
+          } else if (act === 'sp-token') {
+            var spg = state.spellGame;
+            var tIdx = parseInt(btn.getAttribute('data-idx'), 10);
+            var ok = tIdx === spg.list[spg.idx].wrongIdx;
+            spg.ans = { ok: ok, idx: tIdx };
+            if (ok) {
+              spg.score += 1;
+              playTone('correct');
+            } else {
+              playTone('wrong');
+            }
+            render();
+          } else if (act === 'sp-mark') {
+            var spg2 = state.spellGame;
+            var mk = btn.getAttribute('data-val');
+            var ok2 = mk === spg2.list[spg2.idx].correct;
+            spg2.ans = { ok: ok2, mark: mk };
+            if (ok2) {
+              spg2.score += 1;
+              playTone('correct');
+            } else {
+              playTone('wrong');
+            }
+            render();
+          } else if (act === 'sp-next') {
+            var spg3 = state.spellGame;
+            if (spg3.idx + 1 >= spg3.list.length) {
+              playTone('win');
+              spg3.phase = 'SUMMARY';
+            } else {
+              spg3.idx += 1;
+              spg3.ans = null;
+            }
+            render();
+          }
+          // Araçlar
+          else if (act === 'timer-preset') {
+            state.timerRunning = false;
+            state.timerSec = parseInt(btn.getAttribute('data-sec'), 10);
+            syncTimerInterval();
+            render();
+          } else if (act === 'timer-toggle') {
+            state.timerRunning = !state.timerRunning;
+            syncTimerInterval();
+            render();
+          } else if (act === 'timer-reset') {
+            state.timerRunning = false;
+            state.timerSec = 300;
+            syncTimerInterval();
+            render();
+          } else if (act === 'team-score') {
+            var tid = btn.getAttribute('data-id');
+            var delta = parseInt(btn.getAttribute('data-delta'), 10);
+            for (var ti = 0; ti < state.teams.length; ti++) {
+              if (state.teams[ti].id === tid) {
+                state.teams[ti].score = Math.max(0, state.teams[ti].score + delta);
+              }
+            }
+            saveJSON('turkce5_teams', state.teams);
+            playTone(delta > 0 ? 'correct' : 'click');
+            render();
+          } else if (act === 'team-reset') {
+            for (var tr = 0; tr < state.teams.length; tr++) state.teams[tr].score = 0;
+            saveJSON('turkce5_teams', state.teams);
+            render();
+          } else if (act === 'pick-student') {
+            var names = state.studentText
+              .split('\n')
+              .map(function (s) {
+                return s.trim();
+              })
+              .filter(Boolean);
+            if (names.length === 0) return;
+            var rem = names.filter(function (n) {
+              return state.usedStudents.indexOf(n) === -1;
+            });
+            if (rem.length === 0) {
+              rem = names;
+              state.usedStudents = [];
+            }
+            var pick = rem[Math.floor(Math.random() * rem.length)];
+            state.pickedStudent = pick;
+            state.usedStudents.push(pick);
+            playTone('correct');
+            render();
+          }
+        });
+
+        document.addEventListener('change', function (e) {
+          if (e.target && e.target.id === 'board-theme-sel') {
+            state.selectedThemeId = e.target.value;
+            state.slideIndex = 0;
+            state.boardAnswer = false;
+            render();
+          }
+        });
+
+        document.addEventListener('input', function (e) {
+          var t = e.target;
+          if (!t) return;
+          if (t.hasAttribute('data-note-theme')) {
+            var tid = t.getAttribute('data-note-theme');
+            state.notes[tid] = t.value;
+            saveJSON('turkce5_notes', state.notes);
+          } else if (t.hasAttribute('data-team-name')) {
+            var teamId = t.getAttribute('data-team-name');
+            for (var i = 0; i < state.teams.length; i++) {
+              if (state.teams[i].id === teamId) state.teams[i].name = t.value;
+            }
+            saveJSON('turkce5_teams', state.teams);
+          } else if (t.id === 'student-roster') {
+            state.studentText = t.value;
+            saveJSON('turkce5_students_raw', state.studentText);
+          } else if (t.id === 'scratchpad-box') {
+            state.scratchpad = t.value;
+            saveJSON('turkce5_scratchpad_raw', state.scratchpad);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && state.boardMode) {
+            state.boardMode = false;
+            render();
+          } else if (state.section === 'smartboard' && e.key === 'ArrowRight') {
+            var sls = getTheme().slides;
+            if (state.slideIndex < sls.length - 1) {
+              state.slideIndex += 1;
+              state.boardAnswer = false;
+              render();
+            }
+          } else if (state.section === 'smartboard' && e.key === 'ArrowLeft') {
+            if (state.slideIndex > 0) {
+              state.slideIndex -= 1;
+              state.boardAnswer = false;
+              render();
+            }
+          }
+        });
+
+        render();
+      })();
+    </script>
   </body>
 </html>

@@ -1,17 +1,9 @@
 # Türkçe Masası — 5. Sınıf Öğretmen Uygulaması
 
-5. sınıf Türkçe dersi müfredatı, akıllı tahta sunumu, sınıf oyunları ve ders yönetimi araçlarını içeren, tamamen tarayıcıda çalışan statik HTML/CSS/JS öğretmen uygulaması.
+Tek dosyadan oluşan (`index.html`), kurulum veya derleme gerektirmeyen, tamamen HTML/CSS/JS tabanlı 5. sınıf Türkçe öğretmen uygulaması.
 
-## GitHub Pages ile Yayınlama (İki Yöntem)
-
-### 1. Yöntem: GitHub Actions (Otomatik — Önerilen)
-1. Tüm dosyaları GitHub deponuza yükleyin.
-2. Depo sayfasında **Settings → Pages** bölümüne girin.
-3. **Source** alanından **GitHub Actions** seçeneğini seçin.
-4. Her yüklemede uygulama otomatik olarak derlenip yayınlanacaktır.
-
-### 2. Yöntem: Hazır `docs/` Klasörü ile Doğrudan Yayınlama
-1. Depo sayfasında **Settings → Pages** bölümüne girin.
-2. **Source** olarak **Deploy from a branch** seçin.
-3. Branch olarak `main` (veya `master`), klasör olarak **`/docs`** seçip **Save** düğmesine tıklayın.
-4. `docs/index.html` dosyası göreceli (`./`) yollarla derlendiği için alt klasör adreslerinde (`kullaniciadi.github.io/depo-adi/`) görseller ve betikler sorunsuz çalışır.
+## GitHub Pages ile Yayınlama
+1. `index.html` dosyasını (veya tüm depoyu) GitHub deponuza yükleyin.
+2. Depoda **Settings → Pages** bölümüne girin.
+3. **Source** olarak **Deploy from a branch** seçin; dalı `main`, klasörü **`/ (root)`** olarak bırakıp **Save** düğmesine tıklayın.
+4. Uygulama doğrudan yayınlanır; ek derleme adımı gerekmez. Bilgisayarınızda `index.html` dosyasına çift tıklayarak çevrimdışı da çalıştırabilirsiniz.
